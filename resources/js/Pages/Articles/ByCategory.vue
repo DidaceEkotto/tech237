@@ -8,38 +8,38 @@
       <meta property="og:description" :content="currentDescription" />
     </Head>
 
-    <!-- TechCrunch Green Category Header -->
-    <section class="py-4 py-lg-5" style="background-color: #0A9E3E; color: #ffffff;">
-      <div class="container">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-          <div>
-            <div class="extra-small text-uppercase fw-bold mb-1" style="color: #E4F032; letter-spacing: 0.08em;">Catégorie</div>
-            <h1 class="display-4 fw-black text-white mb-1">{{ currentCategoryName }}</h1>
-            <p class="text-white-50 mb-0" v-if="currentDescription">
-              {{ currentDescription }}
-            </p>
-          </div>
-          <div>
-            <button 
-              @click="toggleBookmark"
-              :disabled="isBookmarking"
-              class="btn rounded-pill px-4 py-2 fw-bold d-inline-flex align-items-center gap-2 text-nowrap"
-              :class="isBookmarkedState ? 'btn-warning text-dark' : 'btn-light text-dark'"
-            >
-              <i :class="isBookmarkedState ? 'bi bi-bell-fill text-dark' : 'bi bi-bell'"></i>
-              <span>{{ isBookmarkedState ? 'Catégorie suivie (Email)' : 'Suivre cette catégorie' }}</span>
-            </button>
-          </div>
+    <div class="container my-4">
+      
+      <!-- Breadcrumb -->
+      <nav aria-label="breadcrumb" class="mb-3 small">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><Link href="/" class="text-dark text-decoration-none">Accueil</Link></li>
+          <li class="breadcrumb-item active fw-bold text-dark">{{ currentCategoryName }}</li>
+        </ol>
+      </nav>
+
+      <!-- Category Big Header -->
+      <div class="mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+          <h1 class="display-5 fw-bold text-dark mb-1">{{ currentCategoryName }}</h1>
+          <p class="text-muted small mb-0" v-if="currentDescription">
+            {{ currentDescription }}
+          </p>
+        </div>
+        <div>
+          <button 
+            @click="toggleBookmark"
+            :disabled="isBookmarking"
+            class="btn rounded-pill px-3 py-2 fw-bold d-inline-flex align-items-center gap-2 shadow-sm text-nowrap transition"
+            :class="isBookmarkedState ? 'btn-warning text-dark' : 'btn-outline-dark'"
+            :title="isBookmarkedState ? 'Catégorie suivie : alertes email actives' : 'Recevoir un email lors de chaque nouvel article dans cette catégorie'"
+          >
+            <i :class="isBookmarkedState ? 'bi bi-bell-fill text-dark' : 'bi bi-bell'"></i>
+            <span>{{ isBookmarkedState ? 'Catégorie suivie (Email)' : 'Suivre cette catégorie' }}</span>
+          </button>
         </div>
       </div>
-    </section>
 
-    <div class="tc-stepped-divider mb-4">
-      <div class="step-left" style="background-color: #0A9E3E;"></div>
-      <div class="step-right" style="background-color: #ffffff;"></div>
-    </div>
-
-    <div class="container my-4">
       <div class="row g-4">
         
         <!-- Left 8 Columns -->
@@ -187,19 +187,18 @@
             </form>
           </div>
 
-          <!-- "En ce moment" Purple Card -->
-          <div class="tc-most-popular mb-4">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-              <h5 class="fw-black mb-0 text-white" style="font-size: 1.2rem;">En ce moment</h5>
-              <span class="tc-most-popular-badge"><i class="bi bi-lightning-fill"></i></span>
-            </div>
-            <div>
-              <div v-for="(art, idx) in articles.data.slice(0, 5)" :key="art.id" class="tc-most-popular-item">
-                <Link :href="'/article/' + art.slug">
-                  <span class="me-1" style="color: #E4F032;">{{ idx + 1 }}.</span>
-                  {{ locale === 'en' ? (art.title_en || art.title_fr) : art.title_fr }}
-                </Link>
-              </div>
+          <!-- "En ce moment" -->
+          <div class="card rounded-3 p-4 mb-4 border shadow-sm bg-white">
+            <h5 class="fw-bold mb-3 text-dark">En ce moment</h5>
+            <div class="list-group list-group-flush small">
+              <Link 
+                v-for="(art, idx) in articles.data.slice(0, 5)" 
+                :key="art.id" 
+                :href="'/article/' + art.slug" 
+                class="list-group-item px-0 py-2 text-dark text-decoration-none fw-semibold"
+              >
+                {{ idx + 1 }}. {{ locale === 'en' ? (art.title_en || art.title_fr) : art.title_fr }}
+              </Link>
             </div>
           </div>
 

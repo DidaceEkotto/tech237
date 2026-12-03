@@ -7,138 +7,165 @@
       <meta property="og:description" content="Agenda des grands événements technologiques et numériques.">
     </Head>
 
-    <!-- TechCrunch-Style Green Upcoming Events Hero -->
-    <section class="py-5 text-white position-relative overflow-hidden" style="background-color: #0A9E3E;">
-      <div class="container position-relative z-1">
-        <div class="row align-items-center g-4">
-          <div class="col-lg-8">
-            <div class="extra-small text-uppercase fw-bold mb-2" style="color: #E4F032; letter-spacing: 0.08em;">
-              Agenda Tech &amp; Innovation
-            </div>
-            <h1 class="display-4 fw-black text-white mb-3">Événements &amp; Conférences</h1>
-            <p class="lead text-white-50 mb-4" style="max-width: 620px;">
-              Sommets, meetups, hackathons et conférences tech au Cameroun et en Afrique centrale.
-            </p>
-            <div class="d-flex align-items-center gap-3 flex-wrap">
-              <button v-if="authUser" @click="showProposeModal = true" class="btn btn-light text-dark rounded-pill px-4 py-2 fw-bold">
-                <i class="bi bi-calendar-plus me-1"></i> Proposer un Événement
-              </button>
-              <Link v-else href="/login" class="btn btn-light text-dark rounded-pill px-4 py-2 fw-bold">
-                <i class="bi bi-person-fill me-1"></i> Connectez-vous pour proposer
-              </Link>
-              <a v-if="heroAd?.link_url" :href="heroAd.link_url" target="_blank" rel="noopener noreferrer" class="badge bg-dark bg-opacity-50 text-white text-decoration-none px-3 py-2 rounded-pill">
-                <i class="bi bi-badge-ad text-warning me-1"></i> Sponsorisé &bull; {{ heroAd.title }}
-              </a>
-            </div>
-          </div>
+    <div class="conferences-index-page py-5">
+      <div class="container">
+        
+        <!-- Hero Header with Background Ad Image & Gradient Overlay -->
+        <div class="card border-0 rounded-4 shadow-sm p-4 p-md-5 mb-5 text-white position-relative overflow-hidden">
+          <!-- Background ad image layer -->
+          <div 
+            class="position-absolute top-0 start-0 w-100 h-100" 
+            :style="{
+              backgroundImage: `url('${heroBgImage}')`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+            }"
+          ></div>
 
-          <!-- Filter Card -->
-          <div class="col-lg-4">
-            <div class="p-3 bg-white text-dark shadow-sm" style="border-radius: 3px;">
-              <h6 class="fw-black mb-3"><i class="bi bi-funnel text-success me-1"></i> Filtrer l'agenda</h6>
-              <div class="mb-2">
-                <label class="form-label extra-small fw-bold text-muted mb-1">À partir du</label>
-                <input type="date" v-model="filterDate" class="form-control form-control-sm">
+          <!-- Semi-transparent gradient overlay for readability & ad visibility -->
+          <div 
+            class="position-absolute top-0 start-0 w-100 h-100 pointer-events-none" 
+            style="background: linear-gradient(135deg, rgba(9, 13, 22, 0.82) 0%, rgba(30, 41, 59, 0.78) 100%); pointer-events: none;"
+          ></div>
+
+          <!-- Sponsor link badge if ad has link_url -->
+          <a 
+            v-if="heroAd?.link_url" 
+            :href="heroAd.link_url" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="badge bg-dark bg-opacity-75 text-white-50 border border-white border-opacity-25 position-absolute top-0 end-0 m-3 extra-small text-decoration-none z-2"
+          >
+            <i class="bi bi-badge-ad text-warning me-1"></i>Sponsorisé &bull; {{ heroAd.title }} <i class="bi bi-box-arrow-up-right ms-1"></i>
+          </a>
+
+          <div class="row align-items-center g-4 position-relative z-1">
+            <div class="col-lg-8">
+              <span class="badge bg-danger px-3 py-2 rounded-pill fw-bold text-uppercase mb-2">
+                <i class="bi bi-calendar-check-fill me-1"></i> Agenda Tech & Innovation
+              </span>
+              <h1 class="display-6 fw-black text-white mb-2">Conférences, Salons & Meetups Tech</h1>
+              <p class="lead text-light mb-4">Ne manquez aucun événement majeur au Cameroun et en Afrique centrale. Participez, réseautez et développez votre écosystème.</p>
+              
+              <div class="d-flex align-items-center gap-3 flex-wrap">
+                <button 
+                  v-if="authUser" 
+                  @click="showProposeModal = true" 
+                  class="btn btn-melty rounded-pill px-4 py-2 fw-bold"
+                >
+                  <i class="bi bi-calendar-plus me-1"></i> Proposer un Événement
+                </button>
+                <Link 
+                  v-else 
+                  href="/login" 
+                  class="btn btn-melty rounded-pill px-4 py-2 fw-bold"
+                >
+                  <i class="bi bi-person-fill me-1"></i> Connectez-vous pour proposer
+                </Link>
               </div>
-              <div class="mb-2">
-                <label class="form-label extra-small fw-bold text-muted mb-1">Ville</label>
-                <CitySelect2
-                  v-model="filterCity"
-                  placeholder="Toutes les villes"
-                  size="sm"
-                  :include-all-option="true"
-                  all-option-label="Toutes les villes"
-                />
+            </div>
+
+            <!-- Filter Card (Date, City, Search) -->
+            <div class="col-lg-4">
+              <div class="card border-0 rounded-4 p-3 bg-white text-dark shadow">
+                <h6 class="fw-bold mb-3"><i class="bi bi-funnel text-danger me-1"></i>Filtrer l'agenda</h6>
+                
+                <div class="mb-2">
+                  <label class="form-label extra-small fw-bold text-muted mb-1">À partir du (Date)</label>
+                  <input type="date" v-model="filterDate" class="form-control form-control-sm">
+                </div>
+
+                <div class="mb-2">
+                  <label class="form-label extra-small fw-bold text-muted mb-1">Ville</label>
+                  <CitySelect2 
+                    v-model="filterCity"
+                    placeholder="Toutes les villes"
+                    size="sm"
+                    :include-all-option="true"
+                    all-option-label="Toutes les villes"
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label extra-small fw-bold text-muted mb-1">Recherche mot-clé</label>
+                  <input type="text" v-model="filterSearch" class="form-control form-control-sm" placeholder="ex: IA, Hackathon, Sommet...">
+                </div>
+
+                <button @click="applyFilters" class="btn btn-dark w-100 rounded-pill btn-sm fw-bold">
+                  <i class="bi bi-search me-1"></i> Appliquer les filtres
+                </button>
               </div>
-              <div class="mb-3">
-                <label class="form-label extra-small fw-bold text-muted mb-1">Mot-clé</label>
-                <input type="text" v-model="filterSearch" class="form-control form-control-sm" placeholder="ex: IA, Hackathon, Sommet...">
-              </div>
-              <button @click="applyFilters" class="btn btn-dark w-100 rounded-pill btn-sm fw-bold">
-                <i class="bi bi-search me-1"></i> Appliquer
-              </button>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <div class="tc-stepped-divider mb-5">
-      <div class="step-left" style="background-color: #0A9E3E;"></div>
-      <div class="step-right" style="background-color: #ffffff;"></div>
-    </div>
+        <!-- Conferences Grid -->
+        <div class="row g-4 mb-5">
+          <div v-for="conf in conferences.data" :key="conf.id" class="col-md-4 col-sm-6">
+            <Link :href="'/conference/' + conf.slug" class="text-decoration-none">
+              <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden hover-shadow transition bg-white">
+                <div class="position-relative">
+                  <img 
+                    :src="getConferenceImage(conf)" 
+                    :alt="conf.title_fr || conf.title"
+                    class="card-img-top" 
+                    style="height: 180px; object-fit: cover;"
+                    @error="handleImgError"
+                  >
+                  <span v-if="conf.is_official || conf.is_official_admin" class="badge bg-danger position-absolute top-0 start-0 m-2 px-3 py-1 rounded-pill">
+                    <i class="bi bi-patch-check-fill me-1"></i> Officiel Tech237
+                  </span>
+                  <span class="badge bg-dark position-absolute bottom-0 end-0 m-2 px-2 py-1 rounded-pill text-white">
+                    <i class="bi bi-geo-alt me-1"></i>{{ conf.city }}
+                  </span>
+                </div>
 
-    <div class="conferences-index-page pb-5">
-      <div class="container">
-        <div class="row g-5">
-          <!-- Left 8 cols: TechCrunch-style Hairline Events List -->
-          <div class="col-lg-8">
-            <div class="tc-section-head">
-              <h2 class="tc-section-title" style="color: #141414;">Agenda des Conférences</h2>
-            </div>
-
-            <div v-if="conferences.data && conferences.data.length">
-              <div v-for="conf in conferences.data" :key="conf.id" class="tc-feed-row">
-                <div class="row g-3 align-items-center">
-                  <div class="col-sm-4">
-                    <div class="small text-muted fw-semibold">
-                      <i class="bi bi-calendar3 me-1 text-success"></i> {{ formatConfDate(conf.event_date || conf.start_date) }}
-                    </div>
-                    <div class="extra-small text-muted mt-1">
-                      <i class="bi bi-geo-alt me-1"></i> {{ conf.city || 'En ligne' }} &bull; {{ conf.is_free !== false ? 'Gratuit' : (conf.price || 'Payant') }}
+                <div class="card-body p-3 d-flex flex-column">
+                  <div class="d-flex align-items-center justify-content-between mb-2">
+                    <small class="text-danger fw-bold">
+                      <i class="bi bi-calendar-event me-1"></i>{{ formatConfDate(conf.event_date || conf.start_date) }}
+                    </small>
+                    <div class="d-flex gap-1 flex-wrap">
+                      <span class="badge bg-light text-muted border small">{{ (conf.is_in_person === false || conf.location_type === 'online') ? 'En ligne' : 'Présentiel' }}</span>
+                      <span class="badge small" :class="conf.is_free !== false ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-dark'">{{ conf.is_free !== false ? 'Gratuit' : (conf.price || 'Payant') }}</span>
                     </div>
                   </div>
-                  <div class="col-sm-8 d-flex align-items-center justify-content-between gap-3">
-                    <div>
-                      <span v-if="conf.is_official || conf.is_official_admin" class="tc-kicker d-block mb-1">Officiel Tech237</span>
-                      <Link :href="'/conference/' + conf.slug" class="tc-headline-link fs-5 d-block">
-                        {{ conf.title_fr || conf.title }}
-                      </Link>
-                      <div class="extra-small text-muted mt-1">
-                        <i class="bi bi-people me-1"></i> {{ conf.registrations_count || 0 }} inscrits
-                      </div>
-                    </div>
-                    <Link :href="'/conference/' + conf.slug" class="tc-pill-link flex-shrink-0">Détails &rarr;</Link>
+
+                  <h5 class="fw-bold text-dark mb-2 hover-danger">{{ conf.title_fr || conf.title }}</h5>
+                  <p class="text-muted small mb-3 flex-grow-1" style="max-height: 44px; overflow: hidden;">
+                    {{ stripHtml(conf.description_fr || conf.description) }}
+                  </p>
+
+                  <div class="d-flex align-items-center justify-content-between pt-2 border-top text-muted small">
+                    <span>
+                      <i class="bi bi-people me-1"></i> {{ conf.registrations_count || 0 }} {{ conf.max_attendees ? '/ ' + conf.max_attendees + ' inscrits' : 'inscrits' }}
+                    </span>
+                    <span class="fw-bold text-danger">Voir détails &rarr;</span>
                   </div>
                 </div>
               </div>
-            </div>
-
-            <div v-else class="text-center py-5 bg-white border">
-              <i class="bi bi-calendar-x fs-1 text-muted d-block mb-2"></i>
-              <h5 class="fw-bold text-dark" v-if="filterSearch">Aucun résultat trouvé pour votre recherche</h5>
-              <h5 class="fw-bold text-dark" v-else>Aucune conférence ne correspond à vos critères.</h5>
-              <p class="text-muted small">Essayez de modifier vos filtres ou proposez votre événement !</p>
-            </div>
-
-            <!-- Pagination -->
-            <div v-if="conferences.links && conferences.links.length > 3" class="d-flex justify-content-center mt-4">
-              <nav>
-                <ul class="pagination pagination-sm">
-                  <li v-for="(link, lIdx) in conferences.links" :key="lIdx" class="page-item" :class="{ 'active': link.active, 'disabled': !link.url }">
-                    <Link class="page-link rounded-pill mx-1" :href="link.url || '#'" v-html="link.label" />
-                  </li>
-                </ul>
-              </nav>
-            </div>
+            </Link>
           </div>
 
-          <!-- Right 4 cols: TechCrunch Green Promo Box -->
-          <div class="col-lg-4">
-            <div class="p-4 text-white mb-4" style="background-color: #0A9E3E; border-radius: 3px;">
-              <h4 class="fw-black text-white mb-2">Organisez votre événement avec Tech237</h4>
-              <p class="small text-white-50 mb-4">
-                Vous organisez un meetup, un hackathon ou une conférence tech ? Publiez votre événement sur notre agenda officiel et touchez la communauté.
-              </p>
-              <button v-if="authUser" @click="showProposeModal = true" class="btn btn-light text-dark rounded-pill px-4 fw-bold w-100">
-                Proposer un événement &rarr;
-              </button>
-              <Link v-else href="/login" class="btn btn-light text-dark rounded-pill px-4 fw-bold w-100">
-                Se connecter &rarr;
-              </Link>
-            </div>
+          <div v-if="!conferences.data || conferences.data.length === 0" class="col-12 text-center py-5 bg-white rounded-4 border">
+            <i class="bi bi-calendar-x fs-1 text-muted d-block mb-2"></i>
+            <h5 class="fw-bold text-dark" v-if="filterSearch">Aucun résultat trouvé pour votre recherche</h5>
+            <h5 class="fw-bold text-dark" v-else>Aucune conférence ne correspond à vos critères.</h5>
+            <p class="text-muted small">Essayez de modifier vos filtres de recherche ou proposez votre événement !</p>
           </div>
         </div>
+
+        <!-- Pagination -->
+        <div v-if="conferences.links && conferences.links.length > 3" class="d-flex justify-content-center">
+          <nav>
+            <ul class="pagination pagination-sm">
+              <li v-for="(link, lIdx) in conferences.links" :key="lIdx" class="page-item" :class="{ 'active': link.active, 'disabled': !link.url }">
+                <Link class="page-link rounded-pill mx-1" :href="link.url || '#'" v-html="link.label" />
+              </li>
+            </ul>
+          </nav>
+        </div>
+
       </div>
     </div>
 

@@ -11,69 +11,55 @@
    ========================================================================== */
 
 :root {
-  --tc-green: #0A9E3E;
-  --tc-green-hover: #078332;
-  --tc-green-soft: #E6F7EC;
-  --tc-ink: #141414;
-  --tc-ink-2: #1F1F1F;
-  --tc-purple: #5C24FF;
-  --tc-purple-dark: #4515D4;
-  --tc-acid: #E4F032;
-
-  --tech-navy: #141414;
-  --tech-navy-hover: #262626;
-  --tech-navy-dark: #0D0D0D;
-  --tech-navy-light: #2E2E2E;
+  --tech-navy: #0B2559;
+  --tech-navy-hover: #071c44;
+  --tech-navy-dark: #06152D;
+  --tech-navy-light: #163674;
   
-  --tech-green: #0A9E3E;
-  --tech-green-hover: #078332;
-  --tech-green-light: #E6F7EC;
-  --tech-green-glow: rgba(10, 158, 62, 0.22);
+  --tech-green: #00A859;
+  --tech-green-hover: #008f4c;
+  --tech-green-light: #e6f7ef;
+  --tech-green-glow: rgba(0, 168, 89, 0.25);
 
-  --tech-cyan: #5C24FF;
-  --tech-cyan-light: #EDE9FE;
+  --tech-cyan: #0284C7;
+  --tech-cyan-light: #e0f2fe;
 
-  --cam-green: #0A9E3E;
+  --cam-green: #007A3D;
   --cam-red: #CE1126;
-  --cam-yellow: #E4F032;
+  --cam-yellow: #F59E0B;
 
   --tech-surface: #ffffff;
-  --tech-bg: #ffffff;
-  --tech-border: #E5E7EB;
-  --tech-text: #141414;
-  --tech-muted: #52525B;
+  --tech-bg: #f8fafc;
+  --tech-border: #e2e8f0;
+  --tech-text: #0f172a;
+  --tech-muted: #64748b;
 
-  /* Global Brand Color Replacement */
+  /* Global Brand Color Replacement: replace rgba(var(--bs-danger-rgb) with var(--tech-green) */
   --bs-danger: var(--tech-green) !important;
-  --bs-danger-rgb: 10, 158, 62 !important;
-  --bs-danger-text-emphasis: #078332 !important;
-  --bs-danger-bg-subtle: #E6F7EC !important;
+  --bs-danger-rgb: 0, 168, 89 !important;
+  --bs-danger-text-emphasis: #007A3D !important;
+  --bs-danger-bg-subtle: #e6f7ef !important;
   --bs-danger-border-subtle: #a3cfbb !important;
 
-  /* Backward Compatibility mapping */
-  --melty-red: #0A9E3E;
-  --melty-red-hover: #078332;
-  --melty-dark: #141414;
-  --melty-darker: #0D0D0D;
-  --melty-surface: #141414;
-  --melty-border: rgba(255, 255, 255, 0.14);
-  --melty-light-bg: #ffffff;
+  /* Backward Compatibility mapping so existing classes inherit the new brand */
+  --melty-red: #00A859;
+  --melty-red-hover: #008f4c;
+  --melty-dark: #0B2559;
+  --melty-darker: #06152D;
+  --melty-surface: #0B2559;
+  --melty-border: rgba(255, 255, 255, 0.12);
+  --melty-light-bg: #f8fafc;
   --melty-card-bg: #ffffff;
-  --melty-text: #141414;
-  --melty-muted: #52525B;
+  --melty-text: #0f172a;
+  --melty-muted: #64748b;
 }
 
 body.melty-body, body.tech237-body {
-  font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--tech-bg);
   color: var(--tech-text);
   overflow-x: hidden;
   letter-spacing: -0.01em;
-}
-
-h1, h2, h3, h4, .tc-heading {
-  font-family: 'Plus Jakarta Sans', 'Space Grotesk', 'Inter', sans-serif;
-  letter-spacing: -0.03em;
 }
 
 /* --------------------------------------------------------------------------
@@ -852,191 +838,4 @@ html.dark-mode .select2-search--dropdown .select2-search__field {
 
 html.dark-mode .select2-results__option {
   color: #e2e8f0;
-}
-
-
-/* ==========================================================================
-   TECHCRUNCH-INSPIRED EDITORIAL DESIGN SYSTEM (Tech237 2.0)
-   ========================================================================== */
-.tc-green { color: var(--tc-green) !important; }
-.bg-tc-green { background-color: var(--tc-green) !important; }
-.bg-tc-ink { background-color: var(--tc-ink) !important; }
-.bg-tc-purple { background-color: var(--tc-purple) !important; }
-.bg-tc-acid { background-color: var(--tc-acid) !important; }
-
-.tc-container {
-  max-width: 1280px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 16px;
-  padding-right: 16px;
-}
-
-/* Iconic TechCrunch Stepped Two-Tone Divider */
-.tc-stepped-divider {
-  display: grid;
-  grid-template-columns: 64% 36%;
-  height: 18px;
-  width: 100%;
-  overflow: hidden;
-}
-.tc-stepped-divider .step-left {
-  height: 10px;
-  align-self: start;
-}
-.tc-stepped-divider .step-right {
-  height: 10px;
-  align-self: end;
-}
-
-/* TechCrunch Editorial Section Title + Outline Pill CTA */
-.tc-section-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 1.5rem;
-}
-.tc-section-title {
-  font-family: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif;
-  font-weight: 900;
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  color: var(--tc-green);
-  margin: 0;
-}
-.tc-pill-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border: 1.5px solid #141414;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #141414;
-  text-decoration: none;
-  background: transparent;
-  transition: all 0.16s ease;
-  white-space: nowrap;
-}
-.tc-pill-link:hover {
-  background: #141414;
-  color: #ffffff !important;
-}
-
-/* Hairline Feed Row (Latest News / In Brief / Past Events) */
-.tc-feed-row {
-  padding: 18px 0;
-  border-top: 1px solid #E5E7EB;
-  transition: background-color 0.15s ease;
-}
-.tc-feed-row:last-child {
-  border-bottom: 1px solid #E5E7EB;
-}
-.tc-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--tc-green);
-  text-decoration: none;
-}
-.tc-headline-link {
-  color: #141414;
-  text-decoration: none;
-  font-family: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-  transition: color 0.15s ease;
-}
-.tc-headline-link:hover {
-  color: var(--tc-green);
-}
-
-/* Purple "Les Plus Lus / Most Popular" Sidebar Card */
-.tc-most-popular {
-  background: var(--tc-purple);
-  color: #ffffff;
-  padding: 22px 20px;
-  border-radius: 4px;
-  position: relative;
-}
-.tc-most-popular-badge {
-  width: 34px;
-  height: 34px;
-  background: var(--tc-acid);
-  color: #141414;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 900;
-  border-radius: 2px;
-}
-.tc-most-popular-item {
-  padding: 12px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
-}
-.tc-most-popular-item:first-child {
-  border-top: none;
-  padding-top: 4px;
-}
-.tc-most-popular-item a {
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 14px;
-  line-height: 1.35;
-  display: block;
-}
-.tc-most-popular-item a:hover {
-  color: var(--tc-acid);
-}
-
-/* Sharp Editorial Card Image Overlay */
-.tc-hero-tile {
-  position: relative;
-  overflow: hidden;
-  background: #141414;
-  border-radius: 2px;
-}
-.tc-hero-tile img {
-  transition: transform 0.35s ease;
-}
-.tc-hero-tile:hover img {
-  transform: scale(1.03);
-}
-.tc-hero-tile-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(10,10,10,0.08) 25%, rgba(10,10,10,0.88) 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 20px;
-}
-
-/* Dark Mode Overrides for TechCrunch Elements */
-html.dark-mode body.melty-body,
-html.dark-mode body.tech237-body {
-  background-color: #0d0d0d !important;
-  color: #f4f4f5 !important;
-}
-html.dark-mode .tc-headline-link,
-html.dark-mode .tc-pill-link {
-  color: #f4f4f5;
-  border-color: #3f3f46;
-}
-html.dark-mode .tc-pill-link:hover {
-  background: var(--tc-green);
-  border-color: var(--tc-green);
-  color: #ffffff !important;
-}
-html.dark-mode .tc-feed-row {
-  border-color: #27272a;
 }
