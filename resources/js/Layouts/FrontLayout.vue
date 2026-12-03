@@ -12,150 +12,238 @@
       title="Partenaire Tech237"
     ></a>
 
-    <!-- 1. Top Bar: Socials, Newsletter button, Search, Language, Single Connexion / Profile -->
-    <div class="top-nav-bar py-2 border-bottom bg-white" style="position: relative; z-index: 1040;">
-      <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2">
-        
-        <!-- Left: Hamburger (mobile), Melty Logo & Socials -->
-        <div class="d-flex align-items-center gap-3">
-          <!-- Mobile Hamburger Button -->
-          <button 
-            @click="isMobileMenuOpen = true" 
-            class="btn btn-sm btn-light border d-lg-none d-flex align-items-center justify-content-center p-2 rounded-3" 
-            aria-label="Ouvrir le menu"
-          >
-            <i class="bi bi-list fs-4 text-dark"></i>
-          </button>
-
-          <Link href="/" class="navbar-brand me-3 d-flex align-items-center gap-2">
-            <img :src="'/' + (siteSettings.logo || 'assets/images/logo.png')" alt="Tech237 Logo" height="46" style="max-width: 220px; object-fit: contain;">
-          </Link>
-
-          <!-- Social Icons -->
-          <div class="d-none d-md-flex align-items-center gap-2 text-dark">
-            <a :href="siteSettings.social_facebook || '#'" target="_blank" class="social-top-link" title="Facebook"><i class="bi bi-facebook"></i></a>
-            <a :href="siteSettings.social_twitter || '#'" target="_blank" class="social-top-link" title="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
-            <a :href="siteSettings.social_instagram || '#'" target="_blank" class="social-top-link" title="Instagram"><i class="bi bi-instagram"></i></a>
-            <a :href="siteSettings.social_tiktok || '#'" target="_blank" class="social-top-link" title="TikTok"><i class="bi bi-tiktok"></i></a>
-            <a :href="siteSettings.social_youtube || '#'" target="_blank" class="social-top-link" title="YouTube"><i class="bi bi-youtube"></i></a>
-          </div>
-        </div>
-
-        <!-- Right: Newsletter pill, Search Bar, Locale, Single Connexion / Profile Dropdown -->
-        <div class="d-flex align-items-center gap-2">
-          
-          <!-- Newsletter Trigger Pill -->
-          <a href="#newsletterSection" class="btn btn-sm btn-outline-dark rounded-pill px-3 fw-semibold d-none d-sm-inline-flex align-items-center gap-1">
-            <i class="bi bi-send text-success"></i> Newsletter
-          </a>
-
-          <!-- Search Bar Trigger with Command Palette Indicator -->
-          <button @click="openSearchModal" class="btn btn-sm btn-light border rounded-pill px-3 py-1 d-flex align-items-center gap-2 text-muted" title="Rechercher (Ctrl + K)">
-            <i class="bi bi-search"></i>
-            <span class="small d-none d-md-inline">{{ locale === 'en' ? 'Search...' : 'Rechercher...' }}</span>
-            <kbd class="d-none d-lg-inline-block bg-white text-muted border px-1 rounded extra-small font-monospace shadow-2xs">Ctrl K</kbd>
-          </button>
-
-          <!-- Language Switcher (FR / EN) -->
-          <div class="btn-group btn-group-sm rounded-pill overflow-hidden border">
+    <!-- 1. TechCrunch-Style Sleek Dark Top Navigation Bar -->
+    <header class="tc-top-header sticky-top" style="background-color: #141414; border-bottom: 1px solid rgba(255,255,255,0.1); z-index: 1040;">
+      <div class="container py-2">
+        <div class="d-flex align-items-center justify-content-between gap-2">
+          <!-- Left: Mobile Hamburger + Brand -->
+          <div class="d-flex align-items-center gap-2 flex-shrink-0">
             <button 
-              @click="switchLocale('fr')" 
-              class="btn btn-sm py-1 px-2 fw-bold"
-              :class="locale === 'fr' ? 'btn-dark text-white' : 'btn-light text-muted'"
+              @click="isMobileMenuOpen = true" 
+              class="btn btn-sm d-lg-none d-flex align-items-center justify-content-center p-1 text-white border border-secondary border-opacity-50 rounded-2" 
+              aria-label="Ouvrir le menu"
             >
-              FR
+              <i class="bi bi-list fs-4"></i>
             </button>
-            <button 
-              @click="switchLocale('en')" 
-              class="btn btn-sm py-1 px-2 fw-bold"
-              :class="locale === 'en' ? 'btn-dark text-white' : 'btn-light text-muted'"
-            >
-              EN
-            </button>
-          </div>
 
-          <!-- Dark Mode / Light Mode Toggle Button -->
-          <button
-            type="button"
-            @click="toggleDarkMode"
-            class="btn btn-sm rounded-circle d-flex align-items-center justify-content-center border shadow-2xs transition"
-            :class="isDarkMode ? 'btn-dark text-warning border-secondary' : 'btn-light text-dark'"
-            style="width: 34px; height: 34px;"
-            :title="isDarkMode ? 'Passer en Mode Clair' : 'Passer en Mode Sombre'"
-            :aria-label="isDarkMode ? 'Passer en Mode Clair' : 'Passer en Mode Sombre'"
-          >
-            <i class="bi" :class="isDarkMode ? 'bi-sun-fill' : 'bi-moon-stars-fill'"></i>
-          </button>
-
-          <!-- Single User Auth Button / Profile Dropdown -->
-          <div v-if="authUser" class="dropdown position-relative" style="z-index: 1050;">
-            <button class="btn btn-sm btn-dark rounded-pill dropdown-toggle d-flex align-items-center gap-2 px-3 py-1" type="button" data-bs-toggle="dropdown">
-              <i class="bi bi-person-circle text-danger"></i>
-              <span class="d-none d-sm-inline small fw-bold">{{ authUser.first_name || authUser.name }}</span>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" style="position: absolute; z-index: 1060;">
-              <li class="px-3 py-1 small text-muted">Connecté en tant que <strong>{{ authUser.email }}</strong></li>
-              <li><hr class="dropdown-divider"></li>
-              <li>
-                <Link href="/espace-utilisateur" class="dropdown-item py-2">
-                  <i class="bi bi-speedometer2 me-2 text-danger"></i> Mon Tableau de bord
-                </Link>
-              </li>
-              <li>
-                <Link href="/espace-utilisateur?section=startups" class="dropdown-item py-2">
-                  <i class="bi bi-briefcase me-2 text-primary"></i> Mes Startups
-                </Link>
-              </li>
-              <li>
-                <Link href="/espace-utilisateur?section=projects" class="dropdown-item py-2">
-                  <i class="bi bi-kanban me-2 text-success"></i> Mes Projets
-                </Link>
-              </li>
-              <li>
-                <Link href="/espace-utilisateur/formulaires" class="dropdown-item py-2">
-                  <i class="bi bi-ui-checks-grid me-2 text-success"></i> Formulaires &amp; Sondages
-                </Link>
-              </li>
-              <li>
-                <Link href="/espace-utilisateur?section=heartbeat" class="dropdown-item py-2">
-                  <i class="bi bi-heart-pulse me-2 text-danger"></i> Tech237 Heartbeat (Uptime)
-                </Link>
-              </li>
-              <li>
-                <Link href="/espace-utilisateur?section=messages" class="dropdown-item py-2">
-                  <i class="bi bi-envelope me-2 text-warning"></i> Messages
-                </Link>
-              </li>
-              <li>
-                <Link href="/espace-utilisateur?section=profile" class="dropdown-item py-2">
-                  <i class="bi bi-person me-2 text-secondary"></i> Mon Profil
-                </Link>
-              </li>
-              <li><hr class="dropdown-divider"></li>
-              <li>
-                <button type="button" @click="showLogoutConfirmModal = true" class="dropdown-item text-danger py-2">
-                  <i class="bi bi-box-arrow-right me-2"></i> Déconnexion
-                </button>
-              </li>
-            </ul>
-          </div>
-          <div v-else>
-            <!-- Single Connexion Link as requested -->
-            <Link href="/login" class="btn btn-sm btn-dark rounded-pill px-3 fw-bold">
-              <i class="bi bi-person-fill me-1"></i> Connexion
+            <Link href="/" class="navbar-brand d-flex align-items-center gap-2 text-decoration-none">
+              <span class="d-inline-flex align-items-center justify-content-center fw-black text-white px-2 py-1" style="background-color: #0A9E3E; font-size: 13px; letter-spacing: -0.04em; border-radius: 2px;">
+                T237
+              </span>
+              <span class="fw-black text-white fs-5 d-none d-sm-inline" style="letter-spacing: -0.03em;">
+                {{ siteSettings.site_name || 'Tech237' }}
+              </span>
             </Link>
           </div>
 
-          <!-- Bouton Nous Soutenir placé immédiatement après le lien de connexion / profil -->
-          <Link href="/nous-soutenir" class="btn btn-sm rounded-pill px-3 fw-bold text-white shadow-sm d-flex align-items-center gap-1" style="background-color: var(--tech-green);">
-            <i class="bi bi-heart-fill text-white"></i>
-            <span class="d-none d-sm-inline">Nous Soutenir</span>
-            <span class="d-inline d-sm-none">Soutenir</span>
-          </Link>
+          <!-- Center: Desktop Horizontal Navigation -->
+          <nav class="d-none d-lg-flex align-items-center gap-3 flex-wrap justify-content-center">
+            <Link href="/" class="tc-nav-link" :class="{ 'active': $page.url === '/' }">
+              {{ locale === 'en' ? 'Latest' : 'À la une' }}
+            </Link>
+            
+            <!-- DYNAMIC RUBRIQUES & CATEGORIES DROPDOWNS -->
+            <template v-for="rub in navRubriques" :key="rub.id">
+              <div v-if="rub.categories && rub.categories.length > 0" class="dropdown d-inline-block">
+                <a 
+                  class="tc-nav-link dropdown-toggle" 
+                  href="#" 
+                  role="button" 
+                  data-bs-toggle="dropdown"
+                  :class="{ 'active': $page.url.startsWith('/rubrique/' + rub.slug) || rub.categories.some(c => $page.url.startsWith('/category/' + c.slug)) }"
+                >
+                  {{ locale === 'en' ? (rub.name_en || rub.name_fr) : rub.name_fr }}
+                </a>
+                <ul class="dropdown-menu shadow border-0 mt-2">
+                  <li>
+                    <Link :href="'/rubrique/' + rub.slug" class="dropdown-item py-2 fw-bold text-success">
+                      <i class="bi bi-collection-play me-2"></i> {{ locale === 'en' ? 'All in ' + (rub.name_en || rub.name_fr) : 'Tout dans ' + rub.name_fr }}
+                    </Link>
+                  </li>
+                  <li><hr class="dropdown-divider my-1"></li>
+                  <li v-for="cat in rub.categories" :key="cat.id">
+                    <Link :href="'/category/' + cat.slug" class="dropdown-item py-2">
+                      <i :class="'bi ' + (cat.icon || 'bi-tag') + ' me-2'" :style="{ color: cat.color || '#0A9E3E' }"></i>
+                      {{ locale === 'en' ? (cat.name_en || cat.name_fr) : cat.name_fr }}
+                    </Link>
+                  </li>
+                </ul>
+              </div>
 
+              <Link 
+                v-else 
+                :href="'/rubrique/' + rub.slug" 
+                class="tc-nav-link" 
+                :class="{ 'active': $page.url === '/rubrique/' + rub.slug }"
+              >
+                {{ locale === 'en' ? (rub.name_en || rub.name_fr) : rub.name_fr }}
+              </Link>
+            </template>
+
+            <!-- Reviews (Tests Jeux & Apps) -->
+            <div class="dropdown d-inline-block">
+              <a class="tc-nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" :class="{ 'active': $page.url.startsWith('/tests-') || $page.url.startsWith('/test-') }">
+                Tests
+              </a>
+              <ul class="dropdown-menu shadow border-0 mt-2">
+                <li>
+                  <Link href="/tests-jeux-video" class="dropdown-item py-2">
+                    <i class="bi bi-controller me-2 text-success"></i> Tests Jeux Vidéo
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/tests-applications" class="dropdown-item py-2">
+                    <i class="bi bi-phone me-2 text-primary"></i> Tests Applications
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Conférences & Événements -->
+            <Link href="/conferences" class="tc-nav-link" :class="{ 'active': $page.url.startsWith('/conference') }">
+              Événements
+            </Link>
+
+            <!-- Dev Jams Studio -->
+            <Link href="/dev-jams" class="tc-nav-link" :class="{ 'active': $page.url.startsWith('/dev-jams') }">
+              Dev Jams
+            </Link>
+
+            <!-- Offres d'Emploi IT -->
+            <Link href="/emplois" class="tc-nav-link" :class="{ 'active': $page.url.startsWith('/emploi') }">
+              Emplois
+            </Link>
+
+            <!-- Startup dropdown -->
+            <div class="dropdown d-inline-block">
+              <a 
+                class="tc-nav-link dropdown-toggle" 
+                href="#" 
+                role="button" 
+                data-bs-toggle="dropdown" 
+                :class="{ 'active': $page.url.startsWith('/startup') || $page.url.startsWith('/projet') || $page.url.startsWith('/entrepreneur') }"
+              >
+                Startups
+              </a>
+              <ul class="dropdown-menu shadow border-0 mt-2">
+                <li>
+                  <Link href="/startups" class="dropdown-item py-2 fw-semibold" :class="{ 'text-success fw-bold': $page.url.startsWith('/startup') }">
+                    <i class="bi bi-building me-2 text-success"></i> Startups
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/projets" class="dropdown-item py-2 fw-semibold" :class="{ 'text-success fw-bold': $page.url.startsWith('/projet') }">
+                    <i class="bi bi-rocket-takeoff-fill me-2 text-success"></i> Projets
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/entrepreneur-du-mois" class="dropdown-item py-2 fw-semibold" :class="{ 'text-success fw-bold': $page.url.startsWith('/entrepreneur') }">
+                    <i class="bi bi-star-fill me-2 text-warning"></i> Entrepreneur
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </nav>
+
+          <!-- Right: Search, Locale, Dark Mode, Auth, Support -->
+          <div class="d-flex align-items-center gap-2 flex-shrink-0">
+            <button @click="openSearchModal" class="btn btn-sm text-white-50 hover-white p-1 px-2 d-flex align-items-center gap-1" title="Rechercher (Ctrl + K)">
+              <i class="bi bi-search fs-6"></i>
+            </button>
+
+            <div class="btn-group btn-group-sm rounded-pill overflow-hidden border border-secondary border-opacity-50 d-none d-sm-inline-flex">
+              <button 
+                @click="switchLocale('fr')" 
+                class="btn btn-sm py-0 px-2 fw-bold"
+                style="font-size: 11px;"
+                :class="locale === 'fr' ? 'btn-success text-white' : 'bg-transparent text-white-50'"
+              >
+                FR
+              </button>
+              <button 
+                @click="switchLocale('en')" 
+                class="btn btn-sm py-0 px-2 fw-bold"
+                style="font-size: 11px;"
+                :class="locale === 'en' ? 'btn-success text-white' : 'bg-transparent text-white-50'"
+              >
+                EN
+              </button>
+            </div>
+
+            <button
+              type="button"
+              @click="toggleDarkMode"
+              class="btn btn-sm rounded-circle d-flex align-items-center justify-content-center border border-secondary border-opacity-50 text-white"
+              style="width: 30px; height: 30px; background: rgba(255,255,255,0.06);"
+              :title="isDarkMode ? 'Passer en Mode Clair' : 'Passer en Mode Sombre'"
+            >
+              <i class="bi" :class="isDarkMode ? 'bi-sun-fill text-warning' : 'bi-moon-stars-fill'" style="font-size: 12px;"></i>
+            </button>
+
+            <!-- Single User Auth Button / Profile Dropdown -->
+            <div v-if="authUser" class="dropdown position-relative" style="z-index: 1050;">
+              <button class="btn btn-sm rounded-pill dropdown-toggle d-flex align-items-center gap-2 px-3 py-1 text-white fw-bold" style="background-color: #0A9E3E; border: none;" type="button" data-bs-toggle="dropdown">
+                <i class="bi bi-person-circle"></i>
+                <span class="d-none d-sm-inline small">{{ authUser.first_name || authUser.name }}</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" style="position: absolute; z-index: 1060;">
+                <li class="px-3 py-1 small text-muted">Connecté en tant que <strong>{{ authUser.email }}</strong></li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                  <Link href="/espace-utilisateur" class="dropdown-item py-2">
+                    <i class="bi bi-speedometer2 me-2 text-success"></i> Mon Tableau de bord
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/espace-utilisateur?section=startups" class="dropdown-item py-2">
+                    <i class="bi bi-briefcase me-2 text-primary"></i> Mes Startups
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/espace-utilisateur?section=projects" class="dropdown-item py-2">
+                    <i class="bi bi-kanban me-2 text-success"></i> Mes Projets
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/espace-utilisateur/formulaires" class="dropdown-item py-2">
+                    <i class="bi bi-ui-checks-grid me-2 text-success"></i> Formulaires &amp; Sondages
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/espace-utilisateur?section=heartbeat" class="dropdown-item py-2">
+                    <i class="bi bi-heart-pulse me-2 text-danger"></i> Tech237 Heartbeat (Uptime)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/espace-utilisateur?section=messages" class="dropdown-item py-2">
+                    <i class="bi bi-envelope me-2 text-warning"></i> Messages
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/espace-utilisateur?section=profile" class="dropdown-item py-2">
+                    <i class="bi bi-person me-2 text-secondary"></i> Mon Profil
+                  </Link>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                  <button type="button" @click="showLogoutConfirmModal = true" class="dropdown-item text-danger py-2">
+                    <i class="bi bi-box-arrow-right me-2"></i> Déconnexion
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <Link v-else href="/login" class="btn btn-sm rounded-pill px-3 py-1 fw-bold text-white d-flex align-items-center gap-1" style="background-color: #0A9E3E;">
+              <i class="bi bi-person-fill"></i> <span class="d-none d-sm-inline">{{ locale === 'en' ? 'Sign in' : 'Connexion' }}</span>
+            </Link>
+
+            <Link href="/nous-soutenir" class="btn btn-sm btn-outline-light rounded-pill px-2 py-1 fw-bold d-none d-xl-inline-flex align-items-center gap-1" style="font-size: 11px;">
+              <i class="bi bi-heart-fill text-success"></i> Soutenir
+            </Link>
+          </div>
         </div>
       </div>
-    </div>
+    </header>
 
     <!-- Header Top Ad Banner (Leaderboard) -->
     <div v-if="headerTopAd" class="header-top-banner bg-light border-bottom text-center py-2">
@@ -167,136 +255,6 @@
         <div v-else-if="headerTopAd.custom_code" v-html="headerTopAd.custom_code"></div>
       </div>
     </div>
-
-    <!-- 2. Main Desktop Navigation Bar with Dynamic Rubriques & Dropdowns -->
-    <header class="melty-main-nav py-2 sticky-top bg-white border-bottom shadow-sm d-none d-lg-block">
-      <div class="container d-flex align-items-center justify-content-between">
-        
-        <nav class="d-flex align-items-center gap-3 flex-wrap">
-          <Link href="/" class="nav-item-link" :class="{ 'active': $page.url === '/' }">
-            {{ locale === 'en' ? 'Home' : 'Accueil' }}
-          </Link>
-          
-          <!-- DYNAMIC RUBRIQUES & CATEGORIES DROPDOWNS -->
-          <template v-for="rub in navRubriques" :key="rub.id">
-            <!-- If Rubrique has sub-categories, render dropdown -->
-            <div v-if="rub.categories && rub.categories.length > 0" class="dropdown d-inline-block">
-              <a 
-                class="nav-item-link dropdown-toggle" 
-                href="#" 
-                role="button" 
-                data-bs-toggle="dropdown"
-                :class="{ 'active': $page.url.startsWith('/rubrique/' + rub.slug) || rub.categories.some(c => $page.url.startsWith('/category/' + c.slug)) }"
-              >
-                <i v-if="rub.icon" :class="'bi ' + rub.icon + ' me-1 text-danger'"></i>
-                {{ locale === 'en' ? (rub.name_en || rub.name_fr) : rub.name_fr }}
-              </a>
-              <ul class="dropdown-menu shadow border-0 mt-2">
-                <li>
-                  <Link :href="'/rubrique/' + rub.slug" class="dropdown-item py-2 fw-bold text-danger">
-                    <i class="bi bi-collection-play me-2"></i> {{ locale === 'en' ? 'All in ' + (rub.name_en || rub.name_fr) : 'Tout dans ' + rub.name_fr }}
-                  </Link>
-                </li>
-                <li><hr class="dropdown-divider my-1"></li>
-                <li v-for="cat in rub.categories" :key="cat.id">
-                  <Link :href="'/category/' + cat.slug" class="dropdown-item py-2">
-                    <i :class="'bi ' + (cat.icon || 'bi-tag') + ' me-2'" :style="{ color: cat.color || '#FF004B' }"></i>
-                    {{ locale === 'en' ? (cat.name_en || cat.name_fr) : cat.name_fr }}
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Single Rubrique Link without subcategories -->
-            <Link 
-              v-else 
-              :href="'/rubrique/' + rub.slug" 
-              class="nav-item-link" 
-              :class="{ 'active': $page.url === '/rubrique/' + rub.slug }"
-            >
-              <i v-if="rub.icon" :class="'bi ' + rub.icon + ' me-1 text-danger'"></i>
-              {{ locale === 'en' ? (rub.name_en || rub.name_fr) : rub.name_fr }}
-            </Link>
-          </template>
-
-          <!-- Reviews (Tests Jeux & Apps) -->
-          <div class="dropdown d-inline-block">
-            <a class="nav-item-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" :class="{ 'active': $page.url.startsWith('/tests-') || $page.url.startsWith('/test-') }">
-              Tests
-            </a>
-            <ul class="dropdown-menu shadow border-0 mt-2">
-              <li>
-                <Link href="/tests-jeux-video" class="dropdown-item py-2">
-                  <i class="bi bi-controller me-2 text-danger"></i> Tests Jeux Vidéo
-                </Link>
-              </li>
-              <li>
-                <Link href="/tests-applications" class="dropdown-item py-2">
-                  <i class="bi bi-phone me-2 text-primary"></i> Tests Applications
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <!-- POCs (Mini-Actualités Communautaires) - Temporairement masqué
-          <Link href="/pocs" class="nav-item-link" :class="{ 'active': $page.url.startsWith('/poc') }">
-            <i class="bi bi-lightning-charge-fill me-1 text-warning"></i> POCs
-          </Link>
-          -->
-
-          <!-- Forum Link - Temporairement masqué
-          <Link href="/forum" class="nav-item-link" :class="{ 'active': $page.url.startsWith('/forum') }">
-            <i class="bi bi-chat-dots-fill me-1 text-danger"></i> Forum
-          </Link>
-          -->
-
-          <!-- Conférences & Événements -->
-          <Link href="/conferences" class="nav-item-link" :class="{ 'active': $page.url.startsWith('/conference') }">
-            <i class="bi bi-calendar-event me-1"></i> Événements
-          </Link>
-
-          <!-- Dev Jams Studio -->
-          <Link href="/dev-jams" class="nav-item-link" :class="{ 'active': $page.url.startsWith('/dev-jams') }">
-            <i class="bi bi-code-slash me-1 text-primary"></i> Dev Jams
-          </Link>
-
-          <!-- Offres d'Emploi IT -->
-          <Link href="/emplois" class="nav-item-link" :class="{ 'active': $page.url.startsWith('/emploi') }">
-            <i class="bi bi-briefcase-fill me-1"></i> Emplois
-          </Link>
-
-          <!-- Fusion menu "Startup" avec sous-menu Startup (/startups), Projets (/projets), Entrepreneur (/entrepreneur-du-mois) -->
-          <div class="dropdown d-inline-block">
-            <a 
-              class="nav-item-link dropdown-toggle" 
-              href="#" 
-              role="button" 
-              data-bs-toggle="dropdown" 
-              :class="{ 'active': $page.url.startsWith('/startup') || $page.url.startsWith('/projet') || $page.url.startsWith('/entrepreneur') }"
-            >
-              <i class="bi bi-building me-1" style="color: var(--tech-green);"></i> Startup
-            </a>
-            <ul class="dropdown-menu shadow border-0 mt-2">
-              <li>
-                <Link href="/startups" class="dropdown-item py-2 fw-semibold" :class="{ 'text-success fw-bold': $page.url.startsWith('/startup') }">
-                  <i class="bi bi-building me-2" style="color: var(--tech-green);"></i> Startup
-                </Link>
-              </li>
-              <li>
-                <Link href="/projets" class="dropdown-item py-2 fw-semibold" :class="{ 'text-success fw-bold': $page.url.startsWith('/projet') }">
-                  <i class="bi bi-rocket-takeoff-fill me-2" style="color: var(--tech-green);"></i> Projets
-                </Link>
-              </li>
-              <li>
-                <Link href="/entrepreneur-du-mois" class="dropdown-item py-2 fw-semibold" :class="{ 'text-success fw-bold': $page.url.startsWith('/entrepreneur') }">
-                  <i class="bi bi-star-fill me-2 text-warning"></i> Entrepreneur
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </nav>
-      </div>
-    </header>
 
     <!-- 3. Sub-Topics / Trending Dossiers Bar -->
     <div class="sub-topics-bar py-1 bg-light border-bottom">
@@ -545,28 +503,32 @@
       </div>
     </div>
 
-    <!-- 6. Tech237 Footer with Brand Identity -->
-    <footer class="tech237-footer mt-5 pt-5 pb-4">
+    <!-- 6. TechCrunch-Style Dark Footer -->
+    <footer class="tech237-footer mt-5 pt-5 pb-4" style="background-color: #141414; color: #ffffff;">
       <div class="container">
         
-        <!-- Big Tech237 Logo & Slogan -->
+        <!-- Big Tech237 Geometric Mark & Socials -->
         <div class="mb-5 d-flex align-items-center justify-content-between flex-wrap gap-4 pb-4 border-bottom border-secondary border-opacity-25">
-          <div>
-            <Link href="/" class="d-inline-block mb-2">
-              <img :src="'/' + (siteSettings.logo || 'assets/images/logo.png')" alt="Tech237" height="60" style="max-width: 280px; object-fit: contain;">
+          <div class="d-flex align-items-center gap-3">
+            <Link href="/" class="d-inline-flex align-items-center gap-2 text-decoration-none">
+              <span class="d-inline-flex align-items-center justify-content-center fw-black text-white px-3 py-2" style="background-color: #0A9E3E; font-size: 22px; letter-spacing: -0.05em; border-radius: 2px;">
+                T237
+              </span>
             </Link>
-            <p class="text-light opacity-75 small mb-0 font-monospace">
-              🇨🇲 Le hub technologique, média et incubateur d'innovations au Cameroun.
-            </p>
+            <div>
+              <div class="fw-bold text-white">{{ siteSettings.site_name || 'Tech237' }}</div>
+              <p class="text-white-50 small mb-0">
+                Le média tech, innovation et startups de référence au Cameroun.
+              </p>
+            </div>
           </div>
 
-          <div class="d-flex align-items-center gap-2">
-            <span class="badge px-3 py-2 rounded-pill fw-bold" style="background-color: var(--tech-green); color: #fff;">
-              <i class="bi bi-rocket-takeoff-fill me-1"></i> #Innovation237
-            </span>
-            <span class="badge bg-light text-dark px-3 py-2 rounded-pill fw-bold">
-              Tech &bull; Startups &bull; Code
-            </span>
+          <div class="d-flex align-items-center gap-3 fs-5">
+            <a :href="siteSettings.social_twitter || '#'" target="_blank" class="text-white-50 hover-white" title="X"><i class="bi bi-twitter-x"></i></a>
+            <a :href="siteSettings.social_facebook || '#'" target="_blank" class="text-white-50 hover-white" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a :href="siteSettings.social_instagram || '#'" target="_blank" class="text-white-50 hover-white" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <a :href="siteSettings.social_tiktok || '#'" target="_blank" class="text-white-50 hover-white" title="TikTok"><i class="bi bi-tiktok"></i></a>
+            <a :href="siteSettings.social_youtube || '#'" target="_blank" class="text-white-50 hover-white" title="YouTube"><i class="bi bi-youtube"></i></a>
           </div>
         </div>
 
@@ -1319,6 +1281,25 @@ function confirmLogout() {
   to { transform: translateX(0); }
 }
 
+.tc-nav-link {
+  color: rgba(255, 255, 255, 0.86);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+.tc-nav-link:hover,
+.tc-nav-link.active {
+  color: #ffffff;
+  border-bottom-color: #0A9E3E;
+}
+.hover-white:hover {
+  color: #ffffff !important;
+}
+
 /* Scroll To Top Button */
 .scroll-to-top-btn {
   position: fixed;
@@ -1327,9 +1308,9 @@ function confirmLogout() {
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background-color: #111;
+  background-color: #141414;
   color: #fff;
-  border: 2px solid #FF004B;
+  border: 2px solid #0A9E3E;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1338,7 +1319,7 @@ function confirmLogout() {
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .scroll-to-top-btn:hover {
-  background-color: #FF004B;
+  background-color: #0A9E3E;
   transform: translateY(-4px);
 }
 

@@ -27,63 +27,77 @@
       <meta name="twitter:image" head-key="twitter:image" :content="articleImage" />
     </Head>
 
-    <div class="container my-4">
-      
-      <!-- Breadcrumb -->
-      <nav aria-label="breadcrumb" class="mb-3">
-        <ol class="breadcrumb small text-muted">
-          <li class="breadcrumb-item"><Link href="/" class="text-dark text-decoration-none">Accueil</Link></li>
-          <li class="breadcrumb-item">
-            <Link :href="'/category/' + (article.category?.slug || 'actu')" class="text-dark text-decoration-none">
-              {{ article.category?.name_fr || 'High-Tech' }}
-            </Link>
-          </li>
-          <li class="breadcrumb-item active text-truncate" style="max-width: 300px;">
-            {{ currentTitle }}
-          </li>
-        </ol>
-      </nav>
+    <!-- TechCrunch-Style Split Hero Banner (Image Left + Green Editorial Block Right) -->
+    <section class="w-100" style="background-color: #0A9E3E; color: #ffffff;">
+      <div class="container-fluid px-0">
+        <div class="row g-0 align-items-stretch">
+          <div class="col-lg-6 bg-dark">
+            <img
+              :src="'/' + (article.featured_image || 'storage/images/chatgpt_hero.jpg')"
+              :alt="currentTitle"
+              class="w-100 h-100 object-fit-cover"
+              style="min-height: 320px; max-height: 460px;"
+            >
+          </div>
+          <div class="col-lg-6 d-flex flex-column justify-content-between p-4 p-lg-5" style="background-color: #0A9E3E;">
+            <div>
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-3 flex-wrap">
+                <Link
+                  :href="'/category/' + (article.category?.slug || 'actu')"
+                  class="badge text-uppercase fw-bold text-decoration-none px-2 py-1"
+                  style="background-color: rgba(0,0,0,0.28); color: #E4F032; font-size: 11px; border-radius: 2px;"
+                >
+                  {{ article.category?.name_fr || 'High-Tech' }}
+                </Link>
 
-      <div class="row g-4">
+                <button
+                  @click="toggleBookmark"
+                  class="btn btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1"
+                  :class="isBookmarkedState ? 'btn-warning text-dark' : 'btn-outline-light'"
+                  :disabled="isBookmarking"
+                >
+                  <i :class="isBookmarkedState ? 'bi bi-bookmark-fill' : 'bi bi-bookmark'"></i>
+                  <span>{{ isBookmarkedState ? 'Sauvegardé' : 'Lire plus tard' }}</span>
+                </button>
+              </div>
+
+              <h1 class="fw-black text-white mb-3" style="font-size: clamp(1.6rem, 2.8vw, 2.4rem); line-height: 1.12;">
+                {{ currentTitle }}
+              </h1>
+            </div>
+
+            <div class="small text-white-50 d-flex align-items-center gap-2 flex-wrap pt-3" style="border-top: 1px solid rgba(255,255,255,0.25);">
+              <span class="text-white">
+                Par
+                <Link v-if="article.author" :href="'/auteur/' + article.author.id" class="text-white fw-bold text-decoration-underline ms-1">
+                  {{ article.author.name }}
+                </Link>
+                <strong v-else class="text-white ms-1">Rédaction Tech237</strong>
+              </span>
+              <span>&bull;</span>
+              <span>{{ article.date_formatted || 'récemment' }}</span>
+              <span>&bull;</span>
+              <span><i class="bi bi-clock me-1"></i>{{ estimatedReadingTime }} min</span>
+              <span>&bull;</span>
+              <span class="text-white fw-semibold"><i class="bi bi-eye me-1"></i>{{ article.views_count || 0 }} vue{{ (article.views_count || 0) > 1 ? 's' : '' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tc-stepped-divider mb-4">
+      <div class="step-left" style="background-color: #0A9E3E;"></div>
+      <div class="step-right" style="background-color: #ffffff;"></div>
+    </div>
+
+    <div class="container my-4">
+      <div class="row g-4 g-lg-5">
         
         <!-- Left Main Article Column -->
         <div class="col-lg-8">
           
           <article class="bg-white">
-            <!-- Article Title -->
-            <h1 class="fw-bold display-6 text-dark mb-3">
-              {{ currentTitle }}
-            </h1>
-
-            <!-- Publication Date, Author, Reading time & Bookmark -->
-            <div class="d-flex align-items-center justify-content-between gap-2 small text-muted mb-3 flex-wrap">
-              <div class="d-flex align-items-center gap-2 flex-wrap">
-                <span>Publié le {{ article.date_formatted || 'récemment' }}</span>
-                <span>&bull;</span>
-                <span>Par 
-                  <Link v-if="article.author" :href="'/auteur/' + article.author.id" class="text-dark fw-bold text-decoration-underline">
-                    {{ article.author.name }}
-                  </Link>
-                  <strong v-else class="text-dark">Rédaction Tech237</strong>
-                </span>
-                <span>&bull;</span>
-                <span><i class="bi bi-clock me-1"></i>{{ estimatedReadingTime }} min de lecture</span>
-                <span>&bull;</span>
-                <span><i class="bi bi-eye me-1"></i>{{ article.views_count || 0 }} vue{{ (article.views_count || 0) > 1 ? 's' : '' }}</span>
-              </div>
-
-              <!-- Bookmark Button -->
-              <button 
-                @click="toggleBookmark" 
-                class="btn btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1 shadow-sm"
-                :class="isBookmarkedState ? 'btn-warning text-dark' : 'btn-outline-secondary'"
-                :disabled="isBookmarking"
-                :title="isBookmarkedState ? 'Retirer de mes favoris' : 'Enregistrer dans mes favoris (+2 XP)'"
-              >
-                <i :class="isBookmarkedState ? 'bi bi-bookmark-fill' : 'bi bi-bookmark'"></i>
-                <span>{{ isBookmarkedState ? 'Sauvegardé' : 'Lire plus tard' }}</span>
-              </button>
-            </div>
 
             <!-- Audio Narrator (TTS Player) -->
             <div class="audio-narrator-card p-3 rounded-4 mb-4 border shadow-sm bg-light">
@@ -134,16 +148,6 @@
             <p v-if="currentSummary" class="lead text-dark fw-normal mb-4" style="line-height: 1.7;">
               {{ currentSummary }}
             </p>
-
-            <!-- Featured Image -->
-            <div v-if="article.featured_image" class="mb-4">
-              <img 
-                :src="'/' + article.featured_image" 
-                :alt="currentTitle" 
-                class="img-fluid rounded-3 w-100 shadow-sm" 
-                style="max-height: 480px; object-fit: cover;"
-              >
-            </div>
 
             <!-- EN BREF Key Takeaways Card (matching screenshot) -->
             <div class="en-bref-box p-3 rounded-3 mb-4">
@@ -448,19 +452,19 @@
             <div v-else-if="sidebarAd.custom_code" v-html="sidebarAd.custom_code"></div>
           </div>
 
-          <!-- 2. "En ce moment" Trending Box -->
-          <div class="card rounded-4 p-4 mb-4 border shadow-sm bg-white">
-            <h5 class="fw-bold mb-3 text-dark"><i class="bi bi-fire text-danger me-1"></i>En ce moment</h5>
-            <div class="list-group list-group-flush small">
-              <Link 
-                v-for="(trend, idx) in relatedArticles.slice(0, 5)" 
-                :key="trend.id" 
-                :href="'/article/' + trend.slug" 
-                class="list-group-item px-0 py-2 text-decoration-none fw-semibold"
-                style="color: var(--tech-navy);"
-              >
-                {{ idx + 1 }}. {{ locale === 'en' ? (trend.title_en || trend.title_fr) : trend.title_fr }}
-              </Link>
+          <!-- 2. "En ce moment" TechCrunch Purple Box -->
+          <div class="tc-most-popular mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <h5 class="fw-black mb-0 text-white" style="font-size: 1.2rem;">En ce moment</h5>
+              <span class="tc-most-popular-badge"><i class="bi bi-lightning-fill"></i></span>
+            </div>
+            <div>
+              <div v-for="(trend, idx) in relatedArticles.slice(0, 5)" :key="trend.id" class="tc-most-popular-item">
+                <Link :href="'/article/' + trend.slug">
+                  <span class="me-1" style="color: #E4F032;">{{ idx + 1 }}.</span>
+                  {{ locale === 'en' ? (trend.title_en || trend.title_fr) : trend.title_fr }}
+                </Link>
+              </div>
             </div>
           </div>
 
