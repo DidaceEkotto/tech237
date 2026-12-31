@@ -322,3 +322,144 @@ html.jv-dark .jv-theme-knob {
 .jv-footer a:hover {
   color: #ffffff;
 }
+
+/* ==========================================================================
+   JEUXVIDEO.COM EXACT DETAILS (Dropdowns, Numbered Orange Rank List, Kicker)
+   ========================================================================== */
+.jv-dropdown-wrap {
+  position: relative;
+}
+.jv-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 225px;
+  background: #ffffff;
+  color: #0c0c16;
+  border-radius: 12px;
+  padding: 10px 0;
+  box-shadow: 0 12px 32px rgba(12, 12, 22, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1060;
+}
+.jv-dropdown-wrap:hover .jv-dropdown-menu,
+.jv-dropdown-wrap.open .jv-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.jv-dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 20px;
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+.jv-dropdown-item {
+  display: block;
+  padding: 9px 18px;
+  color: #0c0c16;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.jv-dropdown-item:hover {
+  background-color: #f7f4ed;
+  color: #da460b;
+}
+
+.jv-icon-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0c0c16;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  text-decoration: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.jv-icon-circle:hover {
+  transform: scale(1.06);
+}
+
+/* Kicker with flanking lines: ——— NEWS JEU ——— */
+.jv-kicker-lined {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--jv-teal);
+}
+.jv-kicker-lined::before,
+.jv-kicker-lined::after {
+  content: '';
+  width: 24px;
+  height: 1.5px;
+  background-color: var(--jv-teal);
+  opacity: 0.55;
+}
+
+/* Sidebar Top List with progressive orange gradient squares (1..8) */
+.jv-top-row {
+  display: flex;
+  align-items: stretch;
+  border-top: 1px solid var(--jv-border);
+  text-decoration: none;
+  color: var(--jv-text);
+  transition: background-color 0.15s ease;
+}
+.jv-top-row:hover {
+  background-color: var(--jv-bg-light);
+  color: var(--jv-teal);
+}
+.jv-top-num {
+  width: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+.jv-top-num-1 { background-color: #da460b; }
+.jv-top-num-2 { background-color: #df5b25; }
+.jv-top-num-3 { background-color: #e47040; }
+.jv-top-num-4 { background-color: #e9855b; }
+.jv-top-num-5 { background-color: #ed9a77; }
+.jv-top-num-6 { background-color: #f1ae92; }
+.jv-top-num-7 { background-color: #f5c3ae; }
+.jv-top-num-8 { background-color: #f9d8c9; color: #7c2d12; }
+
+/* Orange CTA Pill Button */
+.jv-btn-orange {
+  background-color: #da460b;
+  color: #ffffff !important;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 8px 20px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+}
+.jv-btn-orange:hover {
+  background-color: #ae3809;
+}

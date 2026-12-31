@@ -6,8 +6,8 @@
     <header class="jv-header sticky-top" :class="{ 'jv-header--compact': isCompact }">
       <div class="container">
         <!-- Expanded Top Row (Logo centered + Right Utilities) -->
-        <div v-show="!isCompact" class="d-flex align-items-center justify-content-between py-2 border-bottom border-white border-opacity-25">
-          <div class="d-flex align-items-center gap-2">
+        <div v-show="!isCompact" class="d-flex align-items-center justify-content-between py-2">
+          <div class="d-flex align-items-center gap-2" style="min-width: 120px;">
             <button
               @click="mobileMenuOpen = true"
               class="btn btn-sm text-white border border-white border-opacity-50 d-lg-none"
@@ -15,32 +15,29 @@
             >
               <i class="bi bi-list fs-5"></i>
             </button>
-            <span class="d-none d-lg-inline-block small text-white-50 fw-semibold">
-              <i class="bi bi-controller me-1"></i> {{ siteSettings.tagline || "le site d'actualité des jeux vidéo & tech" }}
-            </span>
           </div>
 
           <!-- Centered Brand Logo -->
           <Link href="/" class="text-decoration-none d-flex align-items-center gap-2 text-white">
             <span class="fw-black px-2 py-1 rounded-2 bg-white" style="color: #da460b; font-size: 16px; letter-spacing: -0.04em;">JV</span>
-            <span class="fw-bold fs-4 text-white" style="letter-spacing: -0.03em;">
-              {{ siteSettings.site_name || 'JV237' }}<span class="opacity-75 fw-normal fs-6">.com</span>
+            <span class="fw-bold fs-3 text-white" style="letter-spacing: -0.03em;">
+              {{ siteSettings.site_name || 'JV237' }}<span class="opacity-75 fw-normal fs-5">.com</span>
             </span>
           </Link>
 
-          <!-- Right Controls: Search, Auth, Theme Toggle -->
-          <div class="d-flex align-items-center gap-2">
-            <button @click="openSearch" class="btn btn-sm text-white p-1 px-2" title="Rechercher">
+          <!-- Right Controls: Circular White Icons (Search, Auth) + Theme Toggle -->
+          <div class="d-flex align-items-center justify-content-end gap-2" style="min-width: 120px;">
+            <button @click="openSearch" class="jv-icon-circle" title="Rechercher">
               <i class="bi bi-search fs-6"></i>
             </button>
 
             <div v-if="authUser" class="dropdown">
-              <button class="btn btn-sm btn-light rounded-pill px-3 fw-bold dropdown-toggle" style="color: #0c0c16;" type="button" data-bs-toggle="dropdown">
-                <i class="bi bi-person-circle me-1 text-danger"></i>
-                <span class="d-none d-sm-inline">{{ authUser.name }}</span>
+              <button class="jv-icon-circle dropdown-toggle" type="button" data-bs-toggle="dropdown" :title="authUser.name">
+                <i class="bi bi-person-fill fs-6" style="color: #da460b;"></i>
               </button>
               <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
-                <li class="px-3 py-1 small text-muted">{{ authUser.rank_title }} &bull; {{ authUser.xp }} XP</li>
+                <li class="px-3 py-1 small fw-bold">{{ authUser.name }}</li>
+                <li class="px-3 pb-1 small text-muted">{{ authUser.rank_title }} &bull; {{ authUser.xp }} XP</li>
                 <li><hr class="dropdown-divider"></li>
                 <li>
                   <button @click="logout" class="dropdown-item text-danger">
@@ -49,9 +46,8 @@
                 </li>
               </ul>
             </div>
-            <Link v-else href="/login" class="btn btn-sm text-white fw-bold d-flex align-items-center gap-1">
-              <i class="bi bi-person-circle fs-5"></i>
-              <span class="d-none d-sm-inline small">Connexion</span>
+            <Link v-else href="/login" class="jv-icon-circle" title="Connexion">
+              <i class="bi bi-person fs-5"></i>
             </Link>
 
             <button
@@ -69,32 +65,69 @@
         </div>
 
         <!-- Primary Navigation Row (Always visible, compact when scrolled) -->
-        <div class="d-flex align-items-center justify-content-between py-2 gap-3">
+        <div class="d-flex align-items-center justify-content-between py-2 gap-3 position-relative">
+          <!-- Left: Compact Hamburger Drawer + Brand when scrolled -->
           <div class="d-flex align-items-center gap-2">
-            <button
-              v-show="isCompact"
-              @click="mobileMenuOpen = true"
-              class="btn btn-sm text-white border border-white border-opacity-50 d-lg-none"
-            >
-              <i class="bi bi-list"></i>
-            </button>
-            <Link v-show="isCompact" href="/" class="text-decoration-none text-white fw-bold fs-5 me-2">
-              <span class="px-2 py-0 rounded bg-white me-1" style="color: #da460b; font-size: 14px;">JV</span>
-              <span class="d-none d-md-inline">{{ siteSettings.site_name || 'JV237' }}</span>
+            <div v-show="isCompact" class="position-relative">
+              <button
+                @click="compactMenuOpen = !compactMenuOpen"
+                class="btn btn-sm text-white p-1"
+                aria-label="Menu compact"
+              >
+                <i class="bi fs-4" :class="compactMenuOpen ? 'bi-x-lg' : 'bi-list'"></i>
+              </button>
+
+              <!-- Compact Accordion Dropdown Panel (matches capture 11) -->
+              <div
+                v-if="compactMenuOpen"
+                class="position-absolute top-100 start-0 mt-2 bg-white text-dark rounded-4 shadow-lg p-3"
+                style="width: 265px; z-index: 1070;"
+              >
+                <div v-for="menu in navMenus" :key="menu.key" class="border-bottom py-2">
+                  <button
+                    @click="activeCompactGroup = activeCompactGroup === menu.key ? null : menu.key"
+                    class="btn btn-link text-dark text-decoration-none fw-bold w-100 d-flex justify-content-between align-items-center p-0 small"
+                  >
+                    <span>{{ menu.label }}</span>
+                    <i class="bi" :class="activeCompactGroup === menu.key ? 'bi-chevron-down' : 'bi-chevron-right'"></i>
+                  </button>
+                  <div v-if="activeCompactGroup === menu.key" class="ps-2 pt-2 d-flex flex-column gap-1">
+                    <Link
+                      v-for="item in menu.items"
+                      :key="item.href"
+                      :href="item.href"
+                      class="text-dark text-decoration-none py-1 small"
+                      @click="compactMenuOpen = false"
+                    >
+                      {{ item.label }}
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <Link v-show="isCompact" href="/" class="text-decoration-none text-white fw-bold fs-5 me-2 d-flex align-items-center gap-1">
+              <span class="px-2 py-0 rounded bg-white" style="color: #da460b; font-size: 14px;">JV</span>
+              <span class="d-none d-md-inline">{{ siteSettings.site_name || 'JV237' }}.com</span>
             </Link>
           </div>
 
+          <!-- Center: 5 Main Dropdown Menus (Jeux, Actu, Soluces, Vidéos, Forums) -->
           <nav class="d-none d-lg-flex align-items-center gap-2 mx-auto">
-            <Link href="/jeux" class="jv-nav-link" :class="{ 'active': $page.url.startsWith('/jeu') }">Jeux</Link>
-            <Link href="/news" class="jv-nav-link" :class="{ 'active': $page.url.startsWith('/news') }">Actu</Link>
-            <Link href="/tests" class="jv-nav-link" :class="{ 'active': $page.url.startsWith('/tests') }">Tests</Link>
-            <Link href="/soluces" class="jv-nav-link" :class="{ 'active': $page.url.startsWith('/soluces') }">Soluces</Link>
-            <Link href="/videos" class="jv-nav-link" :class="{ 'active': $page.url.startsWith('/videos') }">Vidéos</Link>
-            <Link href="/tech" class="jv-nav-link" :class="{ 'active': $page.url.startsWith('/tech') }">Tech</Link>
-            <Link href="/forums" class="jv-nav-link" :class="{ 'active': $page.url.startsWith('/forums') }">Forums</Link>
+            <div v-for="menu in navMenus" :key="menu.key" class="jv-dropdown-wrap">
+              <Link :href="menu.href" class="jv-nav-link" :class="{ 'active': $page.url.startsWith(menu.match) }">
+                {{ menu.label }}
+              </Link>
+              <div class="jv-dropdown-menu">
+                <Link v-for="item in menu.items" :key="item.href" :href="item.href" class="jv-dropdown-item">
+                  {{ item.label }}
+                </Link>
+              </div>
+            </div>
           </nav>
 
-          <div class="d-none d-lg-flex align-items-center gap-2">
+          <!-- Right: Newsletter + Socials (Expanded) OR Compact Utilities (Scrolled) -->
+          <div v-if="!isCompact" class="d-none d-lg-flex align-items-center gap-2">
             <a href="#jv-newsletter" class="btn btn-sm btn-light rounded-pill px-3 fw-bold" style="color: #0c0c16; font-size: 12px;">
               Newsletter
             </a>
@@ -104,6 +137,20 @@
               <a :href="siteSettings.social_twitter || '#'" target="_blank" class="text-white opacity-75 hover-opacity-100"><i class="bi bi-twitter-x"></i></a>
               <a :href="siteSettings.social_instagram || '#'" target="_blank" class="text-white opacity-75 hover-opacity-100"><i class="bi bi-instagram"></i></a>
             </div>
+          </div>
+
+          <div v-else class="d-flex align-items-center gap-2">
+            <button @click="openSearch" class="jv-icon-circle" title="Rechercher">
+              <i class="bi bi-search fs-6"></i>
+            </button>
+            <Link v-if="!authUser" href="/login" class="jv-icon-circle" title="Connexion">
+              <i class="bi bi-person fs-5"></i>
+            </Link>
+            <button type="button" @click="toggleDarkMode" class="jv-theme-switch" aria-label="Thème">
+              <span class="jv-theme-knob">
+                <i class="bi" :class="isDark ? 'bi-moon-fill' : 'bi-sun-fill'"></i>
+              </span>
+            </button>
           </div>
         </div>
       </div>
@@ -285,7 +332,65 @@ const navPlatforms = computed(() => page.props.navPlatforms || []);
 
 const isCompact = ref(false);
 const mobileMenuOpen = ref(false);
+const compactMenuOpen = ref(false);
+const activeCompactGroup = ref('jeux');
 const isDark = ref(false);
+
+const navMenus = [
+  {
+    key: 'jeux',
+    label: 'Jeux',
+    href: '/jeux',
+    match: '/jeu',
+    items: [
+      { label: 'Derniers jeux sortis', href: '/jeux' },
+      { label: 'Les plus populaires', href: '/jeux?filter=popular' },
+      { label: 'Les plus attendus', href: '/jeux?filter=upcoming' },
+      { label: 'Tous les Jeux', href: '/jeux' },
+    ],
+  },
+  {
+    key: 'actu',
+    label: 'Actu',
+    href: '/news',
+    match: '/news',
+    items: [
+      { label: "Toute l'actualité", href: '/news' },
+      { label: 'Tests', href: '/tests' },
+      { label: 'High-Tech & Hardware', href: '/tech' },
+    ],
+  },
+  {
+    key: 'soluces',
+    label: 'Soluces',
+    href: '/soluces',
+    match: '/soluces',
+    items: [
+      { label: 'Dernières astuces', href: '/soluces' },
+      { label: "Guides d'achat", href: '/articles' },
+    ],
+  },
+  {
+    key: 'videos',
+    label: 'Vidéos',
+    href: '/videos',
+    match: '/videos',
+    items: [
+      { label: 'Toutes les vidéos', href: '/videos' },
+    ],
+  },
+  {
+    key: 'forums',
+    label: 'Forums',
+    href: '/forums',
+    match: '/forums',
+    items: [
+      { label: 'Tous les forums', href: '/forums' },
+      { label: 'Forum PS5', href: '/forums?plateforme=ps5' },
+      { label: 'Forum PC', href: '/forums?plateforme=pc' },
+    ],
+  },
+];
 
 // Skeleton navigation state
 const isNavigating = ref(false);

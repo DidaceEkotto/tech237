@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\Comment;
+use App\Models\Game;
 use App\Models\Platform;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -13,6 +14,24 @@ use Inertia\Inertia;
 
 class ArticleController extends Controller
 {
+    private function sidebarData(): array
+    {
+        return [
+            'upcomingGames' => Game::orderBy('rank_order')->take(8)->get(),
+            'latestNewsSidebar' => Article::with('category')
+                ->where('is_published', true)
+                ->orderByDesc('published_at')
+                ->take(5)
+                ->get(),
+            'techNewsSidebar' => Article::with('category')
+                ->where('is_published', true)
+                ->whereIn('type', ['tech', 'guide'])
+                ->orderByDesc('published_at')
+                ->take(4)
+                ->get(),
+        ];
+    }
+
     public function index(Request $request, ?string $type = null)
     {
         $query = Article::with(['category', 'author', 'game'])
@@ -37,6 +56,7 @@ class ArticleController extends Controller
             'articles' => $query->paginate(12),
             'pageTitle' => $titles[$type] ?? 'Toutes les publications',
             'activeType' => $type,
+            ...$this->sidebarData(),
         ]);
     }
 
@@ -55,6 +75,7 @@ class ArticleController extends Controller
             'articles' => $articles,
             'pageTitle' => $category->name,
             'category' => $category,
+            ...$this->sidebarData(),
         ]);
     }
 
@@ -73,6 +94,7 @@ class ArticleController extends Controller
             'articles' => $articles,
             'pageTitle' => 'Actualités ' . $platform->name,
             'platform' => $platform,
+            ...$this->sidebarData(),
         ]);
     }
 
@@ -92,6 +114,16 @@ class ArticleController extends Controller
 
         $article->increment('views_count');
 
+        $prevArticle = Article::where('is_published', true)
+            ->where('id', '<', $article->id)
+            ->orderByDesc('id')
+            ->first(['id', 'title', 'slug']);
+
+        $nextArticle = Article::where('is_published', true)
+            ->where('id', '>', $article->id)
+            ->orderBy('id')
+            ->first(['id', 'title', 'slug']);
+
         $related = Article::with(['category'])
             ->withCount('allComments')
             ->where('is_published', true)
@@ -103,6 +135,9 @@ class ArticleController extends Controller
         return Inertia::render('Articles/Show', [
             'article' => $article,
             'relatedArticles' => $related,
+            'prevArticle' => $prevArticle,
+            'nextArticle' => $nextArticle,
+            ...$this->sidebarData(),
         ]);
     }
 

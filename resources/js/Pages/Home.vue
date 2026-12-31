@@ -160,6 +160,31 @@
           <!-- Sticky Right Sidebar -->
           <div class="col-lg-4">
             <div class="sticky-top" style="top: 84px;">
+              <!-- Top Jeux les plus attendus (1..8 Orange Gradient List) -->
+              <div class="jv-card overflow-hidden mb-4" v-if="upcomingGames.length">
+                <div class="p-3 d-flex align-items-center gap-2">
+                  <i class="bi bi-fire fs-5" style="color: #da460b;"></i>
+                  <h5 class="fw-bold mb-0 fs-6">Top jeux les plus attendus</h5>
+                </div>
+                <div>
+                  <Link
+                    v-for="(g, idx) in upcomingGames.slice(0, 8)"
+                    :key="g.id"
+                    :href="'/jeu/' + g.slug"
+                    class="jv-top-row"
+                  >
+                    <div class="jv-top-num" :class="'jv-top-num-' + (idx + 1)">{{ idx + 1 }}</div>
+                    <div class="p-2 ps-3 overflow-hidden">
+                      <div class="fw-semibold small text-truncate">{{ g.title }}</div>
+                      <div class="text-muted" style="font-size: 11px;">{{ (g.platforms_json || []).join(' • ') || '2027' }}</div>
+                    </div>
+                  </Link>
+                </div>
+                <div class="p-3 text-center border-top">
+                  <Link href="/jeux" class="jv-btn-orange">Jeux les plus attendus</Link>
+                </div>
+              </div>
+
               <!-- Derniers Tests (/20) -->
               <div class="jv-card p-3 mb-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
