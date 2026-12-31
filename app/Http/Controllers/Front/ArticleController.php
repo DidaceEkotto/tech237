@@ -83,18 +83,52 @@ class ArticleController extends Controller
     {
         $platform = Platform::where('slug', $slug)->firstOrFail();
 
-        $articles = Article::with(['category', 'author', 'game'])
+        $platformArticles = fn (?string $type = null, int $limit = 8) => Article::with(['category', 'author', 'game'])
             ->withCount('allComments')
             ->where('is_published', true)
             ->whereJsonContains('platforms_json', $platform->name)
+            ->when($type, fn ($q) => $q->where('type', $type))
             ->orderByDesc('published_at')
-            ->paginate(12);
+            ->take($limit)
+            ->get();
 
-        return Inertia::render('Articles/Index', [
-            'articles' => $articles,
-            'pageTitle' => 'Actualités ' . $platform->name,
+        $allArticles = $platformArticles(null, 12);
+        $newsArticles = $platformArticles('news', 6);
+        $testArticles = $platformArticles('test', 6);
+        $astuceArticles = $platformArticles('astuce', 4);
+        $videoArticles = $platformArticles('video', 4);
+
+        $upcomingGames = Game::whereJsonContains('platforms_json', $platform->name)
+            ->where('status', 'upcoming')
+            ->orderBy('rank_order')
+            ->take(8)
+            ->get();
+
+        $popularGames = Game::whereJsonContains('platforms_json', $platform->name)
+            ->where('status', '!=', 'upcoming')
+            ->orderBy('rank_order')
+            ->take(8)
+            ->get();
+
+        $forums = \App\Models\ForumTopic::with(['user', 'game'])
+            ->where(function ($q) use ($platform) {
+                $q->where('platform_slug', $platform->slug)
+                    ->orWhereNull('platform_slug');
+            })
+            ->orderByDesc('views_count')
+            ->take(8)
+            ->get();
+
+        return Inertia::render('Platforms/Show', [
             'platform' => $platform,
-            ...$this->sidebarData(),
+            'heroArticles' => $allArticles->take(5)->values(),
+            'newsArticles' => $newsArticles->count() ? $newsArticles : $allArticles->take(6)->values(),
+            'testArticles' => $testArticles,
+            'astuceArticles' => $astuceArticles,
+            'videoArticles' => $videoArticles,
+            'upcomingGames' => $upcomingGames,
+            'popularGames' => $popularGames,
+            'forums' => $forums,
         ]);
     }
 

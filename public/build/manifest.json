@@ -1,103 +1,113 @@
 {
-  "_JvLayout-DJxcVxVi.js": {
-    "file": "assets/JvLayout-DJxcVxVi.js",
+  "_JvLayout-DwVJfdaw.js": {
+    "file": "assets/JvLayout-DwVJfdaw.js",
     "name": "JvLayout",
     "imports": [
       "resources/js/app.js"
     ]
   },
   "resources/js/Pages/Articles/Index.vue": {
-    "file": "assets/Index-Dll9ZlPy.js",
+    "file": "assets/Index-Ceyw7lV6.js",
     "name": "Index",
     "src": "resources/js/Pages/Articles/Index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_JvLayout-DJxcVxVi.js"
+      "_JvLayout-DwVJfdaw.js"
     ]
   },
   "resources/js/Pages/Articles/Show.vue": {
-    "file": "assets/Show-Tvbban8W.js",
+    "file": "assets/Show-CR2KKr4W.js",
     "name": "Show",
     "src": "resources/js/Pages/Articles/Show.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_JvLayout-DJxcVxVi.js"
+      "_JvLayout-DwVJfdaw.js"
     ]
   },
   "resources/js/Pages/Auth/Login.vue": {
-    "file": "assets/Login-BLKxegYN.js",
+    "file": "assets/Login-Cz6QYYKO.js",
     "name": "Login",
     "src": "resources/js/Pages/Auth/Login.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_JvLayout-DJxcVxVi.js"
+      "_JvLayout-DwVJfdaw.js"
     ]
   },
   "resources/js/Pages/Auth/Register.vue": {
-    "file": "assets/Register-_81fl3Eb.js",
+    "file": "assets/Register-CwHbpkBD.js",
     "name": "Register",
     "src": "resources/js/Pages/Auth/Register.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_JvLayout-DJxcVxVi.js"
+      "_JvLayout-DwVJfdaw.js"
     ]
   },
   "resources/js/Pages/Forums/Index.vue": {
-    "file": "assets/Index-DBfKxdzU.js",
+    "file": "assets/Index-CGdSPnpL.js",
     "name": "Index",
     "src": "resources/js/Pages/Forums/Index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_JvLayout-DJxcVxVi.js"
+      "_JvLayout-DwVJfdaw.js"
     ]
   },
   "resources/js/Pages/Forums/Show.vue": {
-    "file": "assets/Show-CiF9wX8w.js",
+    "file": "assets/Show-TPXTsbxX.js",
     "name": "Show",
     "src": "resources/js/Pages/Forums/Show.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_JvLayout-DJxcVxVi.js"
+      "_JvLayout-DwVJfdaw.js"
     ]
   },
   "resources/js/Pages/Games/Index.vue": {
-    "file": "assets/Index-r0B6Ql4S.js",
+    "file": "assets/Index-BaQkfwDR.js",
     "name": "Index",
     "src": "resources/js/Pages/Games/Index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_JvLayout-DJxcVxVi.js"
+      "_JvLayout-DwVJfdaw.js"
     ]
   },
   "resources/js/Pages/Games/Show.vue": {
-    "file": "assets/Show-DR6Zq9Jd.js",
+    "file": "assets/Show-2Gpchy8e.js",
     "name": "Show",
     "src": "resources/js/Pages/Games/Show.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_JvLayout-DJxcVxVi.js"
+      "_JvLayout-DwVJfdaw.js"
     ]
   },
   "resources/js/Pages/Home.vue": {
-    "file": "assets/Home-m7EdD09A.js",
+    "file": "assets/Home-Bz1LrvxF.js",
     "name": "Home",
     "src": "resources/js/Pages/Home.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_JvLayout-DJxcVxVi.js"
+      "_JvLayout-DwVJfdaw.js"
+    ]
+  },
+  "resources/js/Pages/Platforms/Show.vue": {
+    "file": "assets/Show-Dk31KUNq.js",
+    "name": "Show",
+    "src": "resources/js/Pages/Platforms/Show.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_JvLayout-DwVJfdaw.js"
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-BHUh6wSE.js",
+    "file": "assets/app-CL5vLCX1.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -110,7 +120,8 @@
       "resources/js/Pages/Forums/Show.vue",
       "resources/js/Pages/Games/Index.vue",
       "resources/js/Pages/Games/Show.vue",
-      "resources/js/Pages/Home.vue"
+      "resources/js/Pages/Home.vue",
+      "resources/js/Pages/Platforms/Show.vue"
     ]
   }
 }
