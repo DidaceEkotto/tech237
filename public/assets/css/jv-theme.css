@@ -1,0 +1,324 @@
+/* ==========================================================================
+   JV237 DESIGN SYSTEM — Inspired by jeuxvideo.com
+   Warm Cream (#f7f4ed) • Brand Orange (#da460b) • Deep Teal (#0b495e)
+   Dark Bands (#232225) • Footer (#151517)
+   ========================================================================== */
+
+:root {
+  --jv-bg: #f7f4ed;
+  --jv-bg-light: #fbfaf9;
+  --jv-block: #ffffff;
+  --jv-block-hover: #eceae4;
+  --jv-text: #0c0c16;
+  --jv-muted: #757575;
+  --jv-border: #e0dcd1;
+  --jv-orange: #da460b;
+  --jv-orange-hover: #ae3809;
+  --jv-teal: #0b495e;
+  --jv-teal-hover: #083545;
+  --jv-link: #00698c;
+  --jv-dark-band: #232225;
+  --jv-video-band: #e0dcd1;
+  --jv-footer-bg: #151517;
+  --jv-skeleton-base: #e7e3d8;
+  --jv-skeleton-shine: #f5f2eb;
+}
+
+html.jv-dark {
+  --jv-bg: #1c1c1f;
+  --jv-bg-light: #232225;
+  --jv-block: #2c2c30;
+  --jv-block-hover: #3b3a40;
+  --jv-text: #f7f4ed;
+  --jv-muted: #9e9e9e;
+  --jv-border: #4a4950;
+  --jv-teal: #9ec5c6;
+  --jv-teal-hover: #b8dada;
+  --jv-link: #7cc4db;
+  --jv-dark-band: #141416;
+  --jv-video-band: #232225;
+  --jv-footer-bg: #151517;
+  --jv-skeleton-base: #2c2c30;
+  --jv-skeleton-shine: #3b3a40;
+}
+
+body.jv-body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--jv-bg);
+  color: var(--jv-text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4, h5, .jv-heading {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Header & Compact Sticky Mode */
+.jv-header {
+  background-color: var(--jv-orange);
+  color: #ffffff;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1040;
+}
+.jv-header.jv-header--compact {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+}
+.jv-nav-link {
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+.jv-nav-link:hover,
+.jv-nav-link.active {
+  background-color: var(--jv-orange-hover);
+  color: #ffffff;
+}
+
+.jv-platform-bar {
+  background-color: var(--jv-dark-band);
+  color: #f7f4ed;
+  font-size: 0.8125rem;
+}
+.jv-platform-link {
+  color: rgba(247, 244, 237, 0.82);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 12px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  white-space: nowrap;
+}
+.jv-platform-link:hover,
+.jv-platform-link.active {
+  color: #ffffff;
+  background-color: #2c2c30;
+}
+
+/* Theme Switcher */
+.jv-theme-switch {
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+}
+.jv-theme-knob {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--jv-orange);
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  transition: transform 0.2s ease-in-out;
+}
+html.jv-dark .jv-theme-knob {
+  transform: translateX(20px);
+  background: #1c1c1f;
+  color: #f2c330;
+}
+
+/* Alternating Home Bands */
+.jv-band-light {
+  background-color: var(--jv-bg-light);
+  border-top: 1px solid var(--jv-border);
+  border-bottom: 1px solid var(--jv-border);
+}
+.jv-band-dark {
+  background-color: var(--jv-dark-band);
+  color: #f7f4ed;
+}
+.jv-band-video {
+  background-color: var(--jv-video-band);
+  color: var(--jv-text);
+}
+
+/* Cards & Hover Effects */
+.jv-card {
+  background-color: var(--jv-block);
+  border: 1px solid var(--jv-border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.15s ease;
+}
+.jv-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(12, 12, 22, 0.08);
+}
+.jv-card-title {
+  color: var(--jv-text);
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.15s ease;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.jv-card-title:hover {
+  color: var(--jv-teal);
+}
+
+/* Hero Overlay Card */
+.jv-hero-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #151517;
+}
+.jv-hero-card img {
+  transition: transform 0.4s ease;
+}
+.jv-hero-card:hover img {
+  transform: scale(1.03);
+}
+.jv-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.02) 35%, rgba(0,0,0,0.92) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+}
+
+/* Quick Access Pills */
+.jv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--jv-border);
+  background: var(--jv-block);
+  color: var(--jv-text);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.15s ease-in-out;
+}
+.jv-pill:hover {
+  border-color: var(--jv-teal);
+  color: var(--jv-teal);
+  background: var(--jv-block-hover);
+}
+
+/* Horizontal Slider Roller */
+.jv-roller {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.jv-roller::-webkit-scrollbar {
+  display: none;
+}
+.jv-roller > * {
+  scroll-snap-align: start;
+}
+
+/* Numbered Rank Badge */
+.jv-rank-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--jv-orange);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Comment Count Badge */
+.jv-comment-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--jv-orange);
+  color: var(--jv-orange);
+}
+
+/* Score Box (/20) */
+.jv-score-box {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  background: var(--jv-orange);
+  color: #ffffff;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   SKELETON LOADING SHIMMER ANIMATION
+   ========================================================================== */
+.jv-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--jv-skeleton-base);
+  border-radius: 6px;
+}
+.jv-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--jv-skeleton-shine) 50%,
+    transparent 100%
+  );
+  animation: jv-shimmer 1.35s infinite;
+}
+@keyframes jv-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Footer */
+.jv-footer {
+  background-color: var(--jv-footer-bg);
+  color: #9e9e9e;
+}
+.jv-footer a {
+  color: #e0e0e0;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.jv-footer a:hover {
+  color: #ffffff;
+}

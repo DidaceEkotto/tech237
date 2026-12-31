@@ -7,49 +7,51 @@ use Illuminate\Database\Eloquent\Model;
 class Article extends Model
 {
     protected $fillable = [
-        'admin_id',
-        'rubrique_id',
+        'user_id',
         'category_id',
-        'dossier_id',
-        'title_fr',
-        'title_en',
+        'game_id',
+        'title',
         'slug',
-        'summary_fr',
-        'summary_en',
-        'content_fr',
-        'content_en',
+        'summary',
+        'content',
+        'type',
         'featured_image',
-        'status',
+        'video_url',
+        'platforms_json',
+        'score',
+        'pros_json',
+        'cons_json',
         'is_featured',
-        'is_trending',
+        'is_published',
         'views_count',
         'published_at',
-        'reviewed_by',
     ];
+
+    protected $appends = ['date_formatted'];
 
     protected function casts(): array
     {
         return [
+            'platforms_json' => 'array',
+            'pros_json' => 'array',
+            'cons_json' => 'array',
+            'score' => 'integer',
             'is_featured' => 'boolean',
-            'is_trending' => 'boolean',
+            'is_published' => 'boolean',
             'views_count' => 'integer',
             'published_at' => 'datetime',
         ];
     }
 
+    public function getDateFormattedAttribute(): string
+    {
+        $dt = $this->published_at ?? $this->created_at;
+        return $dt ? $dt->diffForHumans() : 'Récemment';
+    }
+
     public function author()
     {
-        return $this->belongsTo(Admin::class, 'admin_id');
-    }
-
-    public function reviewer()
-    {
-        return $this->belongsTo(Admin::class, 'reviewed_by');
-    }
-
-    public function rubrique()
-    {
-        return $this->belongsTo(Rubrique::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function category()
@@ -57,23 +59,18 @@ class Article extends Model
         return $this->belongsTo(Category::class);
     }
 
-    public function dossier()
+    public function game()
     {
-        return $this->belongsTo(Dossier::class);
-    }
-
-    public function tags()
-    {
-        return $this->belongsToMany(Tag::class);
+        return $this->belongsTo(Game::class);
     }
 
     public function comments()
     {
-        return $this->hasMany(Comment::class);
+        return $this->hasMany(Comment::class)->whereNull('parent_id')->latest();
     }
 
-    public function scopePublished($query)
+    public function allComments()
     {
-        return $query->where('status', 'published');
+        return $this->hasMany(Comment::class);
     }
 }

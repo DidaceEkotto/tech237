@@ -2,99 +2,96 @@
 
 namespace App\Livewire\Admin\Articles;
 
-use Livewire\Component;
-use Livewire\WithPagination;
 use App\Models\Article;
 use App\Models\Category;
-use App\Models\AdminLog;
-use Illuminate\Support\Facades\Auth;
+use App\Models\Game;
+use Illuminate\Support\Str;
+use Livewire\Component;
 
 class Index extends Component
 {
-    use WithPagination;
+    public ?int $articleId = null;
+    public string $title = '';
+    public string $type = 'news';
+    public ?int $category_id = null;
+    public ?int $game_id = null;
+    public ?int $score = null;
+    public string $summary = '';
+    public string $content = '';
+    public string $featured_image = '';
+    public bool $is_featured = false;
+    public bool $is_published = true;
 
-    public string $search = '';
-    public string $statusFilter = '';
-    public string $categoryFilter = '';
-    public ?int $articleToDelete = null;
-
-    protected $paginationTheme = 'bootstrap';
-
-    public function updatingSearch()
+    public function edit(int $id)
     {
-        $this->resetPage();
+        $a = Article::findOrFail($id);
+        $this->articleId = $a->id;
+        $this->title = $a->title;
+        $this->type = $a->type;
+        $this->category_id = $a->category_id;
+        $this->game_id = $a->game_id;
+        $this->score = $a->score;
+        $this->summary = $a->summary ?? '';
+        $this->content = $a->content;
+        $this->featured_image = $a->featured_image ?? '';
+        $this->is_featured = $a->is_featured;
+        $this->is_published = $a->is_published;
     }
 
-    public function updatingStatusFilter()
+    public function resetForm()
     {
-        $this->resetPage();
+        $this->reset(['articleId', 'title', 'type', 'category_id', 'game_id', 'score', 'summary', 'content', 'featured_image', 'is_featured']);
+        $this->type = 'news';
+        $this->is_published = true;
     }
 
-    public function updatingCategoryFilter()
+    public function save()
     {
-        $this->resetPage();
-    }
-
-    public function validateArticle(int $id)
-    {
-        $currentAdmin = Auth::guard('admin')->user();
-        if (!$currentAdmin->canValidateArticles()) {
-            session()->flash('error', 'Vous n\'avez pas les droits nécessaires pour valider des articles.');
-            return;
-        }
-
-        $article = Article::findOrFail($id);
-        $article->update([
-            'status' => 'published',
-            'published_at' => $article->published_at ?? now(),
-            'reviewed_by' => $currentAdmin->id,
+        $this->validate([
+            'title' => 'required|string|max:255',
+            'type' => 'required|string',
+            'content' => 'required|string',
+            'score' => 'nullable|integer|min:0|max:20',
         ]);
 
-        \App\Services\BookmarkNotificationService::notifyArticlePublished($article);
+        $data = [
+            'title' => $this->title,
+            'slug' => $this->articleId ? Article::findOrFail($this->articleId)->slug : Str::slug($this->title) . '-' . rand(100, 999),
+            'type' => $this->type,
+            'category_id' => $this->category_id ?: null,
+            'game_id' => $this->game_id ?: null,
+            'score' => $this->type === 'test' ? $this->score : null,
+            'summary' => $this->summary ?: null,
+            'content' => $this->content,
+            'featured_image' => $this->featured_image ?: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80',
+            'is_featured' => $this->is_featured,
+            'is_published' => $this->is_published,
+            'published_at' => now(),
+        ];
 
-        AdminLog::record('article_validated', "Validation et publication de l'article '{$article->title_fr}'", $currentAdmin);
-        session()->flash('success', "L'article '{$article->title_fr}' a été validé et publié avec succès.");
+        if ($this->articleId) {
+            Article::findOrFail($this->articleId)->update($data);
+            session()->flash('success', 'Article mis à jour.');
+        } else {
+            Article::create($data);
+            session()->flash('success', 'Article créé.');
+        }
+
+        $this->resetForm();
     }
 
-    public function confirmDelete(int $id)
+    public function delete(int $id)
     {
-        $this->articleToDelete = $id;
-    }
-
-    public function deleteArticle()
-    {
-        if (!$this->articleToDelete) return;
-
-        $article = Article::findOrFail($this->articleToDelete);
-        $title = $article->title_fr;
-        $article->delete();
-
-        AdminLog::record('article_deleted', "Suppression de l'article '{$title}'");
-        session()->flash('success', "L'article '{$title}' a été supprimé.");
-        $this->articleToDelete = null;
+        Article::findOrFail($id)->delete();
+        session()->flash('success', 'Article supprimé.');
     }
 
     public function render()
     {
-        $query = Article::with(['author', 'category', 'dossier'])
-            ->when($this->search, function ($q) {
-                $q->where(function ($sub) {
-                    $sub->where('title_fr', 'like', "%{$this->search}%")
-                        ->orWhere('title_en', 'like', "%{$this->search}%");
-                });
-            })
-            ->when($this->statusFilter, function ($q) {
-                $q->where('status', $this->statusFilter);
-            })
-            ->when($this->categoryFilter, function ($q) {
-                $q->where('category_id', $this->categoryFilter);
-            })
-            ->latest();
-
-        $articles = $query->paginate(10);
-        $categories = Category::whereNull('parent_id')->with('children')->get();
-
-        return view('livewire.admin.articles.index', compact('articles', 'categories'))
-            ->layout('layouts.admin', ['title' => 'Gestion des Articles']);
+        return view('livewire.admin.articles.index', [
+            'articles' => Article::with('category')->latest()->get(),
+            'categories' => Category::orderBy('order')->get(),
+            'games' => Game::orderBy('title')->get(),
+        ])->layout('layouts.admin', ['title' => 'Gestion des Articles']);
     }
 }
