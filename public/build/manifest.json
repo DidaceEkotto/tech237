@@ -1,103 +1,103 @@
 {
-  "_JvLayout-Bhm3Q0-v.js": {
-    "file": "assets/JvLayout-Bhm3Q0-v.js",
+  "_JvLayout-DJxcVxVi.js": {
+    "file": "assets/JvLayout-DJxcVxVi.js",
     "name": "JvLayout",
     "imports": [
       "resources/js/app.js"
     ]
   },
   "resources/js/Pages/Articles/Index.vue": {
-    "file": "assets/Index-D_HnX_Dj.js",
+    "file": "assets/Index-Dll9ZlPy.js",
     "name": "Index",
     "src": "resources/js/Pages/Articles/Index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_JvLayout-Bhm3Q0-v.js"
+      "_JvLayout-DJxcVxVi.js"
     ]
   },
   "resources/js/Pages/Articles/Show.vue": {
-    "file": "assets/Show-CfNA3VlO.js",
+    "file": "assets/Show-Tvbban8W.js",
     "name": "Show",
     "src": "resources/js/Pages/Articles/Show.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_JvLayout-Bhm3Q0-v.js"
+      "_JvLayout-DJxcVxVi.js"
     ]
   },
   "resources/js/Pages/Auth/Login.vue": {
-    "file": "assets/Login-CfX7emcM.js",
+    "file": "assets/Login-BLKxegYN.js",
     "name": "Login",
     "src": "resources/js/Pages/Auth/Login.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_JvLayout-Bhm3Q0-v.js"
+      "_JvLayout-DJxcVxVi.js"
     ]
   },
   "resources/js/Pages/Auth/Register.vue": {
-    "file": "assets/Register-6PXHirep.js",
+    "file": "assets/Register-_81fl3Eb.js",
     "name": "Register",
     "src": "resources/js/Pages/Auth/Register.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_JvLayout-Bhm3Q0-v.js"
+      "_JvLayout-DJxcVxVi.js"
     ]
   },
   "resources/js/Pages/Forums/Index.vue": {
-    "file": "assets/Index-CWktY2k4.js",
+    "file": "assets/Index-DBfKxdzU.js",
     "name": "Index",
     "src": "resources/js/Pages/Forums/Index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_JvLayout-Bhm3Q0-v.js"
+      "_JvLayout-DJxcVxVi.js"
     ]
   },
   "resources/js/Pages/Forums/Show.vue": {
-    "file": "assets/Show-CrCyBBPG.js",
+    "file": "assets/Show-CiF9wX8w.js",
     "name": "Show",
     "src": "resources/js/Pages/Forums/Show.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_JvLayout-Bhm3Q0-v.js"
+      "_JvLayout-DJxcVxVi.js"
     ]
   },
   "resources/js/Pages/Games/Index.vue": {
-    "file": "assets/Index-Bq1-GuR1.js",
+    "file": "assets/Index-r0B6Ql4S.js",
     "name": "Index",
     "src": "resources/js/Pages/Games/Index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_JvLayout-Bhm3Q0-v.js"
+      "_JvLayout-DJxcVxVi.js"
     ]
   },
   "resources/js/Pages/Games/Show.vue": {
-    "file": "assets/Show-C_uB_f75.js",
+    "file": "assets/Show-DR6Zq9Jd.js",
     "name": "Show",
     "src": "resources/js/Pages/Games/Show.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_JvLayout-Bhm3Q0-v.js"
+      "_JvLayout-DJxcVxVi.js"
     ]
   },
   "resources/js/Pages/Home.vue": {
-    "file": "assets/Home-CYq88r-H.js",
+    "file": "assets/Home-m7EdD09A.js",
     "name": "Home",
     "src": "resources/js/Pages/Home.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_JvLayout-Bhm3Q0-v.js"
+      "_JvLayout-DJxcVxVi.js"
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-DcPwklPb.js",
+    "file": "assets/app-BHUh6wSE.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,

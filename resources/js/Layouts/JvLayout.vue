@@ -6,7 +6,7 @@
     <header class="jv-header sticky-top" :class="{ 'jv-header--compact': isCompact }">
       <div class="container">
         <!-- Expanded Top Row (Logo centered + Right Utilities) -->
-        <div v-show="!isCompact" class="d-flex align-items-center justify-content-between py-2">
+        <div v-if="!isCompact" class="d-flex align-items-center justify-content-between py-2">
           <div class="d-flex align-items-center gap-2" style="min-width: 120px;">
             <button
               @click="mobileMenuOpen = true"
@@ -68,7 +68,7 @@
         <div class="d-flex align-items-center justify-content-between py-2 gap-3 position-relative">
           <!-- Left: Compact Hamburger Drawer + Brand when scrolled -->
           <div class="d-flex align-items-center gap-2">
-            <div v-show="isCompact" class="position-relative">
+            <div v-if="isCompact" class="position-relative">
               <button
                 @click="compactMenuOpen = !compactMenuOpen"
                 class="btn btn-sm text-white p-1"
@@ -106,7 +106,7 @@
               </div>
             </div>
 
-            <Link v-show="isCompact" href="/" class="text-decoration-none text-white fw-bold fs-5 me-2 d-flex align-items-center gap-1">
+            <Link v-if="isCompact" href="/" class="text-decoration-none text-white fw-bold fs-5 me-2 d-flex align-items-center gap-1">
               <span class="px-2 py-0 rounded bg-white" style="color: #da460b; font-size: 14px;">JV</span>
               <span class="d-none d-md-inline">{{ siteSettings.site_name || 'JV237' }}.com</span>
             </Link>
@@ -156,7 +156,7 @@
       </div>
 
       <!-- Platform Sub-Nav (#232225) -->
-      <div v-show="!isCompact" class="jv-platform-bar">
+      <div v-if="!isCompact" class="jv-platform-bar">
         <div class="container d-flex align-items-center justify-content-center gap-1 overflow-auto">
           <Link
             v-for="plat in navPlatforms"
